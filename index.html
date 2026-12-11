@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BananaLayer Studio — Nano Banana 3 極簡三步全領域繪圖工作站</title>
+  <title>BananaLayer Studio — Nano Banana 3 & Gemini 3.8 Flash 全領域繪圖工作站</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -21,6 +21,7 @@
       --accent-text: #0f172a;
       --blue: #38bdf8;
       --green: #34d399;
+      --purple: #c084fc;
       --red: #f87171;
       --radius: 14px;
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
@@ -86,6 +87,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .brand-title span.tag {
@@ -93,6 +95,16 @@
       background: rgba(250, 204, 21, 0.16);
       color: var(--accent);
       border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .brand-title span.tag-free {
+      font-size: 11px;
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       padding: 1px 7px;
       border-radius: 999px;
       font-weight: 700;
@@ -136,6 +148,11 @@
       transform: scale(0.98);
     }
 
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .btn-accent {
       background: linear-gradient(135deg, #facc15, #eab308);
       color: var(--accent-text);
@@ -167,6 +184,16 @@
       background: rgba(52, 211, 153, 0.26);
     }
 
+    .btn-purple {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(56, 189, 248, 0.2));
+      border-color: rgba(192, 132, 252, 0.55);
+      color: #e9d5ff;
+    }
+
+    .btn-purple:hover {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.34), rgba(56, 189, 248, 0.3));
+    }
+
     .btn-sm {
       padding: 6px 10px;
       font-size: 12px;
@@ -184,6 +211,121 @@
     .api-dot.connected {
       background: var(--green);
       box-shadow: 0 0 8px var(--green);
+    }
+
+    /* AI Optimizer Result Card (Gemini 3.8 Flash Free Tier) */
+    .ai-optimizer-box {
+      display: none;
+      margin-top: 10px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(49, 16, 82, 0.45));
+      border: 1.5px solid rgba(192, 132, 252, 0.6);
+      border-radius: 12px;
+      padding: 12px;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .ai-optimizer-box.visible {
+      display: flex;
+    }
+
+    .opt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #e9d5ff;
+    }
+
+    .headline-variants {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .variant-btn {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .variant-btn:hover {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    .variant-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      flex-shrink: 0;
+    }
+
+    .opt-prompt-card {
+      background: #090d16;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 12px;
+      color: #bae6fd;
+      line-height: 1.5;
+    }
+
+    /* Prominent Action Callout Box Below Generate Button */
+    .generate-callout {
+      margin-top: 12px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(56, 189, 248, 0.14));
+      border: 2px solid var(--accent);
+      border-left-width: 6px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.16);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .generate-callout-icon {
+      font-size: 20px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .generate-callout-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #fef9c3;
+      font-weight: 700;
+    }
+
+    .generate-callout-body .hl-btn {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.24);
+      color: #fde047;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      font-weight: 900;
+    }
+
+    .generate-callout-body .hl-png {
+      color: #6ee7b7;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 900;
     }
 
     /* Visual 3-Step Stepper Bar */
@@ -250,7 +392,7 @@
     /* Main Workspace Layout */
     .workspace {
       display: grid;
-      grid-template-columns: 440px 1fr;
+      grid-template-columns: 445px 1fr;
       gap: 18px;
       padding: 18px 20px;
       max-width: 1560px;
@@ -837,7 +979,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
       padding: 20px;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
@@ -899,17 +1041,13 @@
     }
 
     .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2.5px solid rgba(15, 23, 42, 0.3);
-      border-top-color: #0f172a;
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: currentColor;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
       display: inline-block;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
     }
 
     /* Responsive Mobile Layout */
@@ -945,8 +1083,8 @@
     <div class="brand">
       <div class="brand-badge">🍌</div>
       <div class="brand-title">
-        <h1>BananaLayer Studio <span class="tag">Nano Banana 3</span></h1>
-        <p>極簡三步全領域圖層繪圖工作站・支援 YouTube 封面安全區與無損局改</p>
+        <h1>BananaLayer Studio <span class="tag">Nano Banana 3</span> <span class="tag-free">Gemini 3.8 Flash 免費版支援</span></h1>
+        <p>極簡三步全領域圖層繪圖工作站・支援免費版標題指令優化與 YouTube 安全區</p>
       </div>
     </div>
     <div class="header-actions">
@@ -1001,7 +1139,7 @@
         </div>
       </section>
 
-      <!-- STEP 2: Plain-Language Controls & Nano Banana 3 Features -->
+      <!-- STEP 2: Plain-Language Controls & Free Gemini 3.8 Flash Optimizer -->
       <section class="step-card" id="step2Card">
         <div class="card-header">
           <div class="card-title"><span class="badge">步驟 ②</span> 描述主角與開啟核心特色</div>
@@ -1020,6 +1158,26 @@
             </select>
           </div>
           <textarea id="promptInput" placeholder="例如：一位驚訝表情的科技開箱創作者，手持發光透明 AI 晶片，背景是深藍賽博工作室..."></textarea>
+
+          <!-- Free Gemini 3.8 Flash Smart Optimizer Button -->
+          <button type="button" class="btn btn-purple" id="optimizeBtn" style="width:100%; margin-top:8px; padding:10px;" onclick="runFreeAiOptimizer()">
+            ✨ 免費版 Gemini 3.8 Flash 智能優化（自動產出爆款標題＋專業繪圖指令）
+          </button>
+
+          <!-- AI Optimizer Result Panel -->
+          <div class="ai-optimizer-box" id="aiOptimizerBox">
+            <div class="opt-header">
+              <span>🤖 Gemini 3.8 Flash 推薦高點擊封面標題（點擊套用）</span>
+              <button type="button" class="btn btn-sm" style="padding:2px 7px; font-size:11px;" onclick="document.getElementById('aiOptimizerBox').classList.remove('visible')">收合</button>
+            </div>
+            <div class="headline-variants" id="headlineVariants"></div>
+
+            <div class="opt-header" style="margin-top:4px;">
+              <span>🎨 擴寫完成之專業繪圖提示詞（可貼至免費版 Gemini App 生圖）</span>
+              <button type="button" class="btn btn-green btn-sm" style="padding:3px 8px; font-size:11px;" onclick="copyOptimizedPrompt()">📋 一鍵複製指令</button>
+            </div>
+            <div class="opt-prompt-card" id="optimizedPromptText"></div>
+          </div>
         </div>
 
         <!-- Text vs No-Text Switch -->
@@ -1117,6 +1275,14 @@
         <button class="btn btn-accent" id="generateBtn" style="width:100%; padding:13px; font-size:15px;" onclick="generateArtwork()">
           ⚡ 立即生成 Nano Banana 3 作品
         </button>
+
+        <!-- Prominent Action Callout Box Directly Below Generate Button -->
+        <div class="generate-callout" role="note" aria-label="產圖與下載操作提示">
+          <div class="generate-callout-icon">💡</div>
+          <div class="generate-callout-body">
+            點擊按鈕「<span class="hl-btn">⚡ 立即生成 Nano Banana 3 作品</span>」，系統會自動帶著你的參考圖呼叫 Nano Banana 3 產圖，完成後再點<span class="hl-png">下載 PNG</span>。
+          </div>
+        </div>
       </section>
     </div>
 
@@ -1139,6 +1305,8 @@
             <button class="tool-btn active" id="ytSafeBtn" onclick="toggleYtSafe()">🛡️ YT 安全區參考線</button>
           </div>
           <div class="tool-group">
+            <button class="tool-btn btn-blue" onclick="document.getElementById('baseImgInput').click()" title="從手機或電腦匯入免費 Gemini 網頁版產出的圖片">🖼️ 匯入底圖</button>
+            <input type="file" id="baseImgInput" accept="image/*" style="display:none;" onchange="handleBaseImgUpload(event)" />
             <button class="tool-btn" onclick="resetLayerPositions()">↺ 重置位置</button>
           </div>
         </div>
@@ -1171,7 +1339,7 @@
 
         <div class="status-strip">
           <span id="statusText">🟢 就緒：已載入「YouTube 封面頁」安全區與四層可拖曳畫布</span>
-          <span id="modeBadge">模式：本機即時合成預覽（填入 API Key 可啟用雲端生圖）</span>
+          <span id="modeBadge">模式：本機即時合成預覽（填入免費 API Key 可啟用 Gemini 3.8 Flash 優化）</span>
         </div>
       </div>
     </section>
@@ -1181,21 +1349,23 @@
   <div class="modal-backdrop" id="apiModal" onclick="closeModalOnBg(event, 'apiModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>🔑 Gemini API 串接設定（本機安全儲存）</h3>
+        <h3>🔑 Gemini API 串接設定（支援免費版 & 旗艦生圖版）</h3>
         <button class="btn btn-sm" onclick="closeModal('apiModal')">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
-        您的 API Key 僅儲存在瀏覽器本機 <code>localStorage</code>，不會上傳至任何第三方伺服器，適合直接部署於 GitHub Pages 使用。未填寫時仍可使用離線互動合成預覽與全部匯出功能。
+        您的 API Key 僅儲存在瀏覽器本機 <code>localStorage</code>。若使用 Google AI Studio <strong>免費版 API Key</strong>（未綁定信用卡），請選擇 <code>gemini-3.8-flash</code>，即可免費自動生成爆款封面標題、品牌配色與專業繪圖指令！
       </p>
       <div class="form-group">
-        <label class="form-label"><span>Gemini API Key</span></label>
+        <label class="form-label"><span>Gemini API Key（免費申請：aistudio.google.com）</span></label>
         <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
       </div>
       <div class="form-group">
-        <label class="form-label"><span>Nano Banana 3 繪圖模型版本</span></label>
+        <label class="form-label"><span>選擇模型版本</span></label>
         <select id="modelSelect">
-          <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview（Nano Banana 3 極速標準版・推薦）</option>
-          <option value="gemini-3-pro-image-preview">gemini-3-pro-image-preview（Nano Banana 3 Pro 旗艦精修版）</option>
+          <option value="gemini-3.8-flash">🆓 gemini-3.8-flash（免費版 API 推薦・智能爆款標題＋指令優化）</option>
+          <option value="gemini-3.5-flash-lite">🆓 gemini-3.5-flash-lite（免費版極速輕量・標題與配色生成）</option>
+          <option value="gemini-3.1-flash-image-preview">💎 gemini-3.1-flash-image-preview（Nano Banana 3 標準生圖・需啟用帳單）</option>
+          <option value="gemini-3-pro-image-preview">👑 gemini-3-pro-image-preview（Nano Banana 3 Pro 旗艦精修・需啟用帳單）</option>
         </select>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
@@ -1209,7 +1379,7 @@
   <div class="modal-backdrop" id="guideModal" onclick="closeModalOnBg(event, 'guideModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📖 30 秒極簡三步上手導覽</h3>
+        <h3>📖 30 秒極簡三步上手導覽（含零成本免費版用法）</h3>
         <button class="btn btn-sm" onclick="closeModal('guideModal')">✕</button>
       </div>
       <div class="guide-steps">
@@ -1217,21 +1387,21 @@
           <div class="guide-step-num">1</div>
           <div>
             <strong style="font-size:14px;">選主題與「領域亮點一鍵包」</strong>
-            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">從 YouTube 封面、電商海報、角色三視圖等 8 大領域中點選需求，系統會自動設定最佳比例與安全區參考線。</p>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">從 YouTube 封面、電商海報、角色三視圖等 8 大領域點選需求，自動載入對應比例與安全區參考線。</p>
           </div>
         </div>
         <div class="guide-step-row">
           <div class="guide-step-num">2</div>
           <div>
-            <strong style="font-size:14px;">填主角、切換有無文字與核心特色</strong>
-            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">輸入畫面描述，可一鍵切換「加入封面大字」或「純畫面無文字」，並開啟智慧拆圖層、透明去背或品牌主色鎖定。</p>
+            <strong style="font-size:14px;">免費版 Gemini 3.8 Flash 一鍵產出爆款標題＋專業指令</strong>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">沒有付費生圖權限時，點擊「✨ 免費版 Gemini 3.8 Flash 智能優化」自動生成 3 組高點擊標題與專業提示詞；複製指令貼到免費版 Gemini App 生圖後，再點畫布「🖼️ 匯入底圖」即可無縫排版！</p>
           </div>
         </div>
         <div class="guide-step-row">
           <div class="guide-step-num">3</div>
           <div>
-            <strong style="font-size:14px;">畫布直接拖曳圖層／塗抹局改並匯出</strong>
-            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">在右側畫布直接拖曳「主體層」或「文字層」調整構圖，或用畫筆塗抹局部修改；匯出 PNG 時會自動隱藏輔助線。</p>
+            <strong style="font-size:14px;">畫布拖曳文字層與安全區檢查後下載 PNG</strong>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">直接拖曳「主體層」與「文字層」避開 YouTube 右下角 <code>12:34</code> 時長禁區，點擊下載 PNG 自動隱藏輔助線。</p>
           </div>
         </div>
       </div>
@@ -1633,6 +1803,8 @@
       }
     ];
 
+    const FREE_TEXT_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+
     // ==========================================
     // 2. Application State
     // ==========================================
@@ -1643,17 +1815,18 @@
       aspectRatio: '16:9',
       withText: true,
       ytSafe: true,
-      tool: 'move', // 'move' | 'mask'
+      tool: 'move',
       selectedLayer: 'subject',
       refExpanded: false,
-      refs: [], // { dataUrl, mimeType, role }
+      refs: [],
       layers: {
         bg:      { id: 'bg',      name: '🖼️ 背景層', visible: true, x: 0, y: 0 },
         fx:      { id: 'fx',      name: '✨ 特效層', visible: true, x: 0, y: 0 },
         subject: { id: 'subject', name: '🧍 主體層', visible: true, x: 0, y: 0 },
         text:    { id: 'text',    name: '🔤 文字層', visible: true, x: 0, y: 0 }
       },
-      generatedImg: null, // HTMLImageElement when API returns an image
+      generatedImg: null,
+      lastOptimizedPrompt: '',
       isDragging: false,
       dragStart: { x: 0, y: 0 },
       layerStart: { x: 0, y: 0 },
@@ -1663,7 +1836,6 @@
 
     const REF_ROLES = ['角色外觀', '商品主體', '品牌風格', '排版參考', '場景光影', '服裝細節'];
 
-    // Offscreen Binary Mask Canvas (White = modify, Black = keep)
     const maskCanvas = document.createElement('canvas');
     maskCanvas.width = 960;
     maskCanvas.height = 540;
@@ -1769,7 +1941,7 @@
       renderCanvas();
 
       if (!silent) {
-        setStatus(`✨ 已套用亮點配方「${r.title}」，可微調描述或直接生成`);
+        setStatus(`✨ 已套用亮點配方「${r.title}」，可按「免費版 Gemini 3.8 Flash 智能優化」或直接生成`);
       }
     }
 
@@ -1829,7 +2001,146 @@
     }
 
     // ==========================================
-    // 4. Reference Image Slots (3 to 14 slots)
+    // 4. Free Gemini 3.8 Flash Smart Optimizer
+    // ==========================================
+    async function runFreeAiOptimizer() {
+      const optBtn = document.getElementById('optimizeBtn');
+      const apiKey = (localStorage.getItem('bananalayer_gemini_api_key') || '').trim();
+      const savedModel = localStorage.getItem('bananalayer_gemini_model') || 'gemini-3.8-flash';
+      const textModel = FREE_TEXT_MODELS.includes(savedModel) ? savedModel : 'gemini-3.8-flash';
+
+      const domain = DOMAINS.find(d => d.id === state.domainId);
+      const rawPrompt = document.getElementById('promptInput').value.trim();
+
+      optBtn.disabled = true;
+      optBtn.innerHTML = `<span class="spinner"></span> 正在呼叫免費版 ${textModel} 產出爆款標題與專業指令...`;
+      setStatus(`⏳ 正在透過免費版 ${textModel} 優化高點擊標題、品牌色票與專業繪圖提示詞...`);
+
+      try {
+        if (!apiKey) {
+          // Offline local fallback if user hasn't pasted a free API key yet
+          await new Promise(r => setTimeout(r, 350));
+          const fallbackVariants = [
+            { headline: '實測結果太驚人！', subhead: `${domain.name} 必看解析`, color: '#facc15' },
+            { headline: '千萬別再踩這雷！', subhead: '99% 人都不知道的真相', color: '#fb7185' },
+            { headline: '零成本質感大升級', subhead: '完整步驟一次公開', color: '#38bdf8' }
+          ];
+          const fallbackPrompt = `${rawPrompt}，商業攝影棚級戲劇性雙色邊緣光（Rim Light），85mm 大光圈淺景深，主體銳利高對比，畫面構圖預留安全邊距，超高清細節質感`;
+          renderOptimizerResults(fallbackVariants, fallbackPrompt);
+          setStatus('💡 已產生本機示範標題與指令！若要針對您的主題即時客製，請點右上角「🔑 設定 API Key」填入免費版金鑰');
+          return;
+        }
+
+        const systemInstruction = `你是頂尖視覺設計總監與 YouTube 爆款封面策略師。請根據使用者的創作領域「${domain.name}（比例 ${state.aspectRatio}）」與畫面描述，產出 JSON 格式結果：
+1. "variants": 3 組高點擊率繁體中文封面標題組合，每組包含 "headline"（主標題 4~8 字，極具吸引力）、"subhead"（副標題 4~10 字）、"color"（最適合的高對比十六進位 HEX 色碼，如 #FACC15）。
+2. "optimized_prompt": 將使用者原本的描述擴寫為一段極具畫面感、包含光影、鏡頭焦段、材質與安全區構圖的專業繪圖指令（繁體中文與關鍵英文攝影術語混合，適合直接貼給 Nano Banana 3 或免費版 Gemini App 生圖）。
+3. "tip": 一句簡短排版建議（25字以內）。`;
+
+        const parts = [{ text: `${systemInstruction}\n\n使用者原始想法：${rawPrompt}` }];
+
+        // Also include uploaded reference images since Gemini 3.8 Flash is multimodal on Free Tier!
+        state.refs.forEach((ref, idx) => {
+          if (ref && ref.dataUrl) {
+            parts.push({ text: `參考圖 ${idx + 1}（${ref.role}）：` });
+            parts.push({
+              inlineData: {
+                mimeType: ref.mimeType,
+                data: ref.dataUrl.split(',')[1]
+              }
+            });
+          }
+        });
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(textModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 0.85
+            }
+          })
+        });
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error?.message || `HTTP ${resp.status}`);
+        }
+
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(rawText);
+        const variants = Array.isArray(parsed.variants) && parsed.variants.length
+          ? parsed.variants
+          : [{ headline: '震撼實測公開！', subhead: '深度完整解析', color: '#facc15' }];
+        const optPrompt = parsed.optimized_prompt || rawPrompt;
+
+        renderOptimizerResults(variants, optPrompt);
+        applyHeadlineVariant(variants[0]);
+        if (parsed.tip) {
+          document.getElementById('contextualTip').textContent = `🤖 AI 建議：${parsed.tip}`;
+        }
+        setStatus(`🎉 免費版 ${textModel} 已產出 3 組高點擊標題與專業繪圖指令！可直接複製指令至免費版 Gemini App 生圖`);
+      } catch (err) {
+        console.error(err);
+        setStatus(`❌ 免費版優化失敗：${err.message}`);
+      } finally {
+        optBtn.disabled = false;
+        optBtn.innerHTML = '✨ 免費版 Gemini 3.8 Flash 智能優化（自動產出爆款標題＋專業繪圖指令）';
+      }
+    }
+
+    function renderOptimizerResults(variants, optPrompt) {
+      state.lastOptimizedPrompt = optPrompt;
+      document.getElementById('optimizedPromptText').textContent = optPrompt;
+
+      const listEl = document.getElementById('headlineVariants');
+      listEl.innerHTML = variants.map((v, idx) => {
+        const safeColor = /^#[0-9A-Fa-f]{6}$/.test(v.color || '') ? v.color : '#facc15';
+        return `
+          <button type="button" class="variant-btn" onclick='applyHeadlineVariant(${JSON.stringify({ headline: v.headline, subhead: v.subhead, color: safeColor })})'>
+            <div>
+              <strong style="font-size:13px; color:#fde047;">方案 ${idx + 1}：${escapeHtml(v.headline || '')}</strong>
+              <small style="display:block; font-size:11px; color:#cbd5e1;">${escapeHtml(v.subhead || '')}</small>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="variant-swatch" style="background:${safeColor};"></span>
+              <span style="font-size:11px; color:#7dd3fc;">套用 ➔</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('aiOptimizerBox').classList.add('visible');
+    }
+
+    function applyHeadlineVariant(v) {
+      setTextMode(true, false);
+      document.getElementById('headlineInput').value = v.headline || '';
+      document.getElementById('subheadInput').value = v.subhead || '';
+      if (v.color && /^#[0-9A-Fa-f]{6}$/.test(v.color)) {
+        document.getElementById('brandHexPicker').value = v.color;
+        document.getElementById('brandHexLabel').textContent = v.color.toUpperCase();
+        document.getElementById('featBrandColor').checked = true;
+      }
+      renderCanvas();
+      setStatus(`✅ 已將爆款標題「${v.headline}」與推薦配色套用至右側畫布！`);
+    }
+
+    async function copyOptimizedPrompt() {
+      const textToCopy = state.lastOptimizedPrompt || document.getElementById('promptInput').value.trim();
+      document.getElementById('promptInput').value = textToCopy;
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        setStatus('📋 已複製專業繪圖指令！請貼至免費版 Gemini App 生圖，完成後點畫布右上「🖼️ 匯入底圖」即可排版');
+      } catch (e) {
+        setStatus('📋 已將專業繪圖指令填入上方描述框，請長按或 Ctrl+C 複製使用');
+      }
+    }
+
+    // ==========================================
+    // 5. Reference Image Slots & Base Image Upload
     // ==========================================
     let activeUploadSlot = 0;
 
@@ -1894,8 +2205,28 @@
       renderRefSlots();
     }
 
+    function handleBaseImgUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          state.generatedImg = img;
+          state.layers.subject.x = 0;
+          state.layers.subject.y = 0;
+          renderCanvas();
+          goStep(3);
+          setStatus('🖼️ 已將本機圖片匯入「主體層」！可拖曳封面大字並檢查 YouTube 安全區後下載 PNG');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
     // ==========================================
-    // 5. Layer Controls & Canvas Interaction
+    // 6. Layer Controls & Canvas Interaction
     // ==========================================
     function renderLayerPills() {
       const container = document.getElementById('layerPills');
@@ -2017,7 +2348,7 @@
     }
 
     // ==========================================
-    // 6. Multi-Layer Canvas Rendering Engine
+    // 7. Multi-Layer Canvas Rendering Engine
     // ==========================================
     function renderCanvas(options = { hideGuides: false }) {
       const W = canvas.width;
@@ -2052,7 +2383,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(-40, -40, W + 80, H + 80);
 
-        // Subtle studio grid lines
         ctx.strokeStyle = 'rgba(255,255,255,0.05)';
         ctx.lineWidth = 1;
         const step = Math.round(W / 12);
@@ -2078,7 +2408,6 @@
         ctx.fillStyle = rad;
         ctx.fillRect(0, 0, W, H);
 
-        // Dynamic diagonal energy streaks
         ctx.strokeStyle = hexToRgba(brandColor, 0.25);
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -2088,13 +2417,13 @@
         ctx.restore();
       }
 
-      // Layer 3: Main Subject Layer (Generated Image or Procedural Studio Visual)
+      // Layer 3: Main Subject Layer
       if (state.layers.subject.visible) {
         ctx.save();
         ctx.translate(state.layers.subject.x, state.layers.subject.y);
         if (state.generatedImg) {
           const img = state.generatedImg;
-          const scale = Math.min(W / img.width, H / img.height);
+          const scale = Math.max(W / img.width, H / img.height);
           const iw = img.width * scale;
           const ih = img.height * scale;
           ctx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
@@ -2116,7 +2445,6 @@
       if (!options.hideGuides && state.hasMaskStrokes) {
         ctx.save();
         ctx.globalAlpha = 0.42;
-        // Tint white mask strokes red on screen for clarity
         const temp = document.createElement('canvas');
         temp.width = W; temp.height = H;
         const tctx = temp.getContext('2d');
@@ -2155,7 +2483,6 @@
       const cy = isCentered && state.withText ? H * 0.40 : H * 0.52;
       const size = Math.min(W, H) * 0.34;
 
-      // Drop shadow under subject
       ctx.save();
       ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
       ctx.beginPath();
@@ -2163,7 +2490,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Stylized 3D Subject Card / Badge
       const cardGrad = ctx.createLinearGradient(cx - size, cy - size, cx + size, cy + size);
       cardGrad.addColorStop(0, '#334155');
       cardGrad.addColorStop(1, '#0f172a');
@@ -2175,19 +2501,16 @@
       ctx.fill();
       ctx.stroke();
 
-      // Inner Halo
       ctx.fillStyle = hexToRgba(brandColor, 0.16);
       ctx.beginPath();
       ctx.arc(cx, cy - size * 0.08, size * 0.44, 0, Math.PI * 2);
       ctx.fill();
 
-      // Domain Hero Icon
       ctx.font = `${Math.round(size * 0.68)}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(domain.icon, cx, cy - size * 0.06);
 
-      // Subject Tag Pill
       ctx.fillStyle = brandColor;
       roundRect(ctx, cx - size * 0.55, cy + size * 0.42, size * 1.1, 30, 15);
       ctx.fill();
@@ -2206,7 +2529,6 @@
       const ty = isLandscape ? H * 0.38 : H * 0.74;
       ctx.textAlign = isLandscape ? 'left' : 'center';
 
-      // Subhead Pill Badge
       if (subhead) {
         ctx.font = '800 18px "Noto Sans TC", sans-serif';
         const metrics = ctx.measureText(subhead);
@@ -2221,7 +2543,6 @@
         ctx.fillText(subhead, isLandscape ? bx + 14 : tx, ty - 32);
       }
 
-      // Main Bold Headline with High-Contrast Stroke
       if (headline) {
         const fontSize = isLandscape ? Math.round(W * 0.064) : Math.round(W * 0.085);
         ctx.font = `900 ${fontSize}px "Noto Sans TC", sans-serif`;
@@ -2238,7 +2559,6 @@
 
     function drawYouTubeSafeGuides(ctx, W, H) {
       ctx.save();
-      // Outer 5% safe margin
       const mX = W * 0.04;
       const mY = H * 0.05;
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
@@ -2246,14 +2566,12 @@
       ctx.lineWidth = 1.5;
       ctx.strokeRect(mX, mY, W - mX * 2, H - mY * 2);
 
-      // Center 4:3 Mobile Feed Crop Zone
       const cropW = H * (4 / 3);
       const cropX = (W - cropW) / 2;
       ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
       ctx.strokeRect(cropX, 0, cropW, H);
       ctx.setLineDash([]);
 
-      // Bottom-Right Timestamp Danger Box ("12:34")
       const dangerW = 136;
       const dangerH = 44;
       const dx = W - dangerW - 14;
@@ -2273,7 +2591,7 @@
     }
 
     // ==========================================
-    // 7. Build Gemini Nano Banana 3 API Payload
+    // 8. Build Gemini Nano Banana 3 API Payload
     // ==========================================
     function buildApiPayload(isMaskEdit = false) {
       const domain = DOMAINS.find(d => d.id === state.domainId);
@@ -2318,7 +2636,6 @@
 
       const parts = [{ text: instructionLines.join('\n') }];
 
-      // Attach base canvas & binary mask if doing mask edit
       if (isMaskEdit && state.hasMaskStrokes) {
         const tempExport = document.createElement('canvas');
         tempExport.width = canvas.width;
@@ -2341,7 +2658,6 @@
         });
       }
 
-      // Attach uploaded reference images
       state.refs.forEach((ref, idx) => {
         if (ref && ref.dataUrl) {
           parts.push({ text: `Reference Image #${idx + 1} (${ref.role}):` });
@@ -2373,12 +2689,19 @@
     }
 
     // ==========================================
-    // 8. Generate & Mask Edit Execution
+    // 9. Generate & Auto-Fallback Execution
     // ==========================================
     async function generateArtwork(isMaskEdit = false) {
       const btn = document.getElementById('generateBtn');
       const apiKey = (localStorage.getItem('bananalayer_gemini_api_key') || '').trim();
-      const model = localStorage.getItem('bananalayer_gemini_model') || 'gemini-3.1-flash-image-preview';
+      const model = localStorage.getItem('bananalayer_gemini_model') || 'gemini-3.8-flash';
+
+      // If user selected a Free Tier text/multimodal model (e.g., gemini-3.8-flash), run the smart optimizer & update canvas!
+      if (FREE_TEXT_MODELS.includes(model)) {
+        await runFreeAiOptimizer();
+        goStep(3);
+        return;
+      }
 
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner"></span> 正在運算 Nano Banana 3 圖層...';
@@ -2388,13 +2711,12 @@
 
       try {
         if (!apiKey) {
-          // Instant Interactive Demo Synthesis when no API key is configured
           await new Promise(r => setTimeout(r, 450));
           state.generatedImg = null;
           if (isMaskEdit) clearMask(false);
           renderCanvas();
           goStep(3);
-          setStatus('✅ 已完成本機圖層預覽更新！可在右側畫布直接拖曳主體與文字層（填入 API Key 可啟用雲端 AI 生圖）');
+          setStatus('✅ 已完成本機圖層預覽更新！可在右側畫布直接拖曳主體與文字層（填入免費 API Key 可啟用 Gemini 3.8 Flash 優化）');
           return;
         }
 
@@ -2429,7 +2751,13 @@
         }
       } catch (err) {
         console.error(err);
-        setStatus(`❌ API 呼叫失敗：${err.message}`);
+        // Automatic helpful fallback if user's API key is Free Tier without billing
+        if (/quota|billing|limit|permission|not found/i.test(err.message)) {
+          setStatus(`ℹ️ 偵測到目前 API Key 未開通付費生圖額度，已自動切換為免費版 Gemini 3.8 Flash 智能優化！`);
+          await runFreeAiOptimizer();
+        } else {
+          setStatus(`❌ API 呼叫失敗：${err.message}`);
+        }
       } finally {
         btn.disabled = false;
         btn.innerHTML = '⚡ 立即生成 Nano Banana 3 作品';
@@ -2445,7 +2773,7 @@
     }
 
     // ==========================================
-    // 9. Clean Exports (Full PNG, Alpha PNG, SVG)
+    // 10. Clean Exports (Full PNG, Alpha PNG, SVG)
     // ==========================================
     function exportFullPNG() {
       renderCanvas({ hideGuides: true });
@@ -2473,7 +2801,6 @@
       const subhead = escapeXml(document.getElementById('subheadInput').value.trim());
       const brandColor = document.getElementById('brandHexPicker').value.toUpperCase();
 
-      // Render raster background/subject without text layer
       const prevTextVis = state.layers.text.visible;
       state.layers.text.visible = false;
       renderCanvas({ hideGuides: true });
@@ -2516,12 +2843,11 @@
     }
 
     // ==========================================
-    // 10. Modals & API Key LocalStorage Management
+    // 11. Modals & API Key LocalStorage Management
     // ==========================================
     function openModal(id) {
       if (id === 'payloadModal') {
         const previewPayload = buildApiPayload(state.hasMaskStrokes);
-        // Truncate long base64 strings for readable inspection
         const sanitized = JSON.parse(JSON.stringify(previewPayload));
         sanitized.contents[0].parts.forEach(p => {
           if (p.inlineData && p.inlineData.data) {
@@ -2552,7 +2878,7 @@
       localStorage.setItem('bananalayer_gemini_model', model);
       loadApiKeyUI();
       closeModal('apiModal');
-      setStatus(key ? `🔑 已在本機儲存 Gemini API Key（模型：${model}）` : 'ℹ️ 已清除 API Key，切換回本機即時預覽模式');
+      setStatus(key ? `🔑 已在本機儲存 Gemini API Key（目前模型：${model}）` : 'ℹ️ 已清除 API Key，切換回本機即時預覽模式');
     }
 
     function clearApiKey() {
@@ -2563,7 +2889,7 @@
 
     function loadApiKeyUI() {
       const key = localStorage.getItem('bananalayer_gemini_api_key') || '';
-      const model = localStorage.getItem('bananalayer_gemini_model') || 'gemini-3.1-flash-image-preview';
+      const model = localStorage.getItem('bananalayer_gemini_model') || 'gemini-3.8-flash';
       document.getElementById('apiKeyInput').value = key;
       document.getElementById('modelSelect').value = model;
 
@@ -2573,17 +2899,19 @@
 
       if (key) {
         dot.classList.add('connected');
-        btnText.textContent = 'API 已連線';
-        modeBadge.textContent = `模式：雲端 Nano Banana 3 (${model})`;
+        btnText.textContent = FREE_TEXT_MODELS.includes(model) ? '🆓 免費版 API 已連線' : 'API 已連線';
+        modeBadge.textContent = FREE_TEXT_MODELS.includes(model)
+          ? `模式：免費版 ${model}（爆款標題＋專業指令優化）`
+          : `模式：雲端 Nano Banana 3 (${model})`;
       } else {
         dot.classList.remove('connected');
         btnText.textContent = '🔑 設定 API Key';
-        modeBadge.textContent = '模式：本機即時合成預覽（填入 API Key 可啟用雲端生圖）';
+        modeBadge.textContent = '模式：本機即時合成預覽（填入免費 API Key 可啟用 Gemini 3.8 Flash 優化）';
       }
     }
 
     // ==========================================
-    // 11. Helper Utilities
+    // 12. Helper Utilities
     // ==========================================
     function setStatus(msg) {
       document.getElementById('statusText').textContent = msg;
@@ -2611,6 +2939,12 @@
     function escapeXml(str) {
       return str.replace(/[<>&'"]/g, c => ({
         '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+      }[c]));
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[<>&'"]/g, c => ({
+        '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&#39;', '"': '&quot;'
       }[c]));
     }
 
