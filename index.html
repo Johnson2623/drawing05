@@ -1,1999 +1,2626 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Nano Banana AI 繪圖工作室 v3.0 — 流程引導版</title>
-<style>
-*,*::before,*::after{box-sizing:border-box}
-:root{
-  --bg:#f4f6f8;--surface:#ffffff;--surface2:#f0f3f7;--fg:#18212f;--muted:#5b687c;--line:#dce3ec;
-  --accent:#f59e0b;--accent-dark:#d97706;--accent-soft:rgba(245,158,11,.13);
-  --primary:#4f46e5;--primary-dark:#4338ca;--primary-soft:rgba(79,70,229,.12);
-  --green:#10b981;--green-soft:rgba(16,185,129,.12);
-  --red:#ef4444;--red-soft:rgba(239,68,68,.12);
-  --purple:#8b5cf6;--purple-soft:rgba(139,92,246,.12);
-  --radius:14px;--radius-sm:9px;--shadow:0 4px 20px rgba(15,23,42,.06);
-  --font:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-}
-:root[data-theme="dark"]{
-  --bg:#0d1117;--surface:#161b22;--surface2:#1f2733;--fg:#e6edf3;--muted:#8b949e;--line:#30363d;
-  --accent:#fbbf24;--accent-dark:#f59e0b;--accent-soft:rgba(251,191,36,.15);
-  --primary:#818cf8;--primary-dark:#6366f1;--primary-soft:rgba(129,140,248,.16);
-  --green:#34d399;--green-soft:rgba(52,211,153,.14);
-  --red:#f87171;--red-soft:rgba(248,113,113,.15);
-  --purple:#a78bfa;--purple-soft:rgba(167,139,250,.15);
-  --shadow:0 6px 24px rgba(0,0,0,.35);
-  color-scheme:dark;
-}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:none;background:none}
-button:disabled{opacity:.5;cursor:not-allowed}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BananaLayer Studio — Nano Banana 3 極簡三步全領域繪圖工作站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #263349;
+      --bg-card-hover: #31415c;
+      --border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #facc15;
+      --accent-dark: #ca8a04;
+      --accent-text: #0f172a;
+      --blue: #38bdf8;
+      --green: #34d399;
+      --red: #f87171;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
 
-/* Header */
-.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#fbbf24,#f97316);display:grid;place-items:center;font-size:21px;box-shadow:0 3px 10px rgba(245,158,11,.35);flex:none}
-.brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
-.brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
-.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pill-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--fg);transition:.15s}
-.pill-btn:hover{border-color:var(--primary);color:var(--primary)}
-.pill-btn.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
-.pill-btn.warn{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
-:root[data-theme="dark"] .pill-btn.warn{color:var(--accent)}
-.badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:800}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* Stepper */
-.stepper-wrap{max-width:1180px;margin:14px auto 0;padding:0 16px}
-.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--surface);padding:6px;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
-.step-btn{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;text-align:left;transition:.18s;color:var(--muted);position:relative}
-.step-btn:hover{background:var(--surface2);color:var(--fg)}
-.step-btn.active{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.28)}
-.step-num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--surface2);color:var(--fg);flex:none}
-.step-btn.active .step-num{background:rgba(255,255,255,.22);color:#fff}
-.step-btn.done .step-num{background:var(--green);color:#fff}
-.step-meta strong{display:block;font-size:13.5px;line-height:1.25}
-.step-meta span{display:block;font-size:11.5px;opacity:.85}
-@media(max-width:740px){
-  .stepper{grid-template-columns:repeat(2,1fr)}
-  .step-meta span{display:none}
-}
+    body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
 
-/* Main Layout */
-main{max-width:1180px;margin:16px auto 48px;padding:0 16px}
-.panel{display:none;animation:fadeIn .22s ease}
-.panel.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    /* Top Header */
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
-.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.card-head h2{margin:0;font-size:18px;font-weight:800}
-.card-head p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:10px;font-weight:700;font-size:14.5px;transition:.16s;border:1px solid transparent}
-.btn-primary{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.25)}
-.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.btn-accent{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 4px 14px rgba(234,88,12,.25)}
-.btn-accent:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.btn-outline{background:var(--surface);border-color:var(--line);color:var(--fg)}
-.btn-outline:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
-.btn-sm{padding:6px 12px;font-size:13px;border-radius:8px}
-.btn-block{width:100%}
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.35);
+      flex-shrink: 0;
+    }
 
-/* Inputs */
-input[type="text"],input[type="password"],select,textarea{width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface);color:var(--fg);transition:.15s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
-label.field{display:block;margin-bottom:12px}
-label.field>span{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--fg)}
-label.field small{color:var(--muted);font-weight:400;margin-left:6px}
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-/* Step 1: Filter & Theme Cards */
-.search-row{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.search-box{flex:1;min-width:220px;position:relative}
-.search-box input{padding-left:36px}
-.search-box::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
-.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chip{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--muted);transition:.15s}
-.chip:hover{border-color:var(--primary);color:var(--primary)}
-.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.chip.feat.active{background:var(--accent);color:#1a1200;border-color:var(--accent)}
+    .brand-title span.tag {
+      font-size: 11px;
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
 
-.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.theme-card{border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:7px;position:relative}
-.theme-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow)}
-.theme-card.selected{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px var(--primary-soft)}
-.theme-card .tc-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.theme-card .tc-cat{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
-.theme-card .tc-ratio{font-size:11.5px;font-weight:700;color:var(--primary)}
-.theme-card h3{margin:0;font-size:15.5px;font-weight:800}
-.theme-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45;flex:1}
-.theme-card .tc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.theme-card .tc-tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700}
-:root[data-theme="dark"] .theme-card .tc-tag{color:var(--accent)}
+    .brand-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
 
-.tip-banner{margin-top:16px;padding:16px;border-radius:12px;border:1.5px solid var(--primary);background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.tip-banner h3{margin:0 0 4px;font-size:16px;color:var(--primary)}
-.tip-banner p{margin:0;font-size:13.5px;color:var(--fg)}
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-/* Step 2: Two-column Studio */
-.grid-2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
-@media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
 
-.mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);padding:5px;border-radius:10px;margin-bottom:14px}
-.mode-tab{padding:9px 8px;border-radius:8px;font-size:13.5px;font-weight:700;color:var(--muted);transition:.15s;text-align:center}
-.mode-tab.active{background:var(--surface);color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: #475569;
+    }
 
-.dropzone{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;background:var(--surface2);cursor:pointer;transition:.15s;position:relative}
-.dropzone:hover,.dropzone.drag{border-color:var(--primary);background:var(--primary-soft)}
-.dropzone img{max-height:220px;max-width:100%;border-radius:8px;margin-top:10px;object-fit:contain}
+    .btn:active {
+      transform: scale(0.98);
+    }
 
-/* Sketch Canvas */
-.canvas-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;padding:8px 10px;background:var(--surface2);border-radius:10px}
-.color-dot{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.12s}
-.color-dot.active{border-color:var(--fg);transform:scale(1.15)}
-.canvas-frame{position:relative;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#ffffff;touch-action:none}
-#sketchCanvas{display:block;width:100%;height:320px;cursor:crosshair;touch-action:none}
+    .btn-accent {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: var(--accent-text);
+      border: none;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.3);
+    }
 
-/* Accordion Feature Cards */
-details.feat-box{border:1px solid var(--line);border-radius:11px;background:var(--surface2);margin-bottom:10px;overflow:hidden}
-details.feat-box>summary{padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none}
-details.feat-box>summary::-webkit-details-marker{display:none}
-details.feat-box>summary::after{content:"▾";font-size:14px;color:var(--muted);transition:.15s}
-details.feat-box[open]>summary::after{transform:rotate(180deg)}
-details.feat-box .fb-body{padding:12px 14px;background:var(--surface);border-top:1px solid var(--line)}
+    .btn-accent:hover {
+      background: linear-gradient(135deg, #fde047, #facc15);
+    }
 
-.range-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
-.range-row input[type="range"]{flex:1;accent-color:var(--primary)}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:13.5px}
-.toggle-row input[type="checkbox"]{width:18px;height:18px;accent-color:var(--primary)}
+    .btn-blue {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
 
-.prompt-preview{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:170px;overflow-y:auto;color:var(--fg)}
+    .btn-blue:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
 
-/* Step 3: Stage & Before/After */
-.stage-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.view-tabs{display:inline-flex;background:var(--surface2);padding:4px;border-radius:9px;gap:4px}
-.view-tabs button{padding:6px 12px;border-radius:7px;font-size:13px;font-weight:700;color:var(--muted)}
-.view-tabs button.active{background:var(--surface);color:var(--primary);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+    .btn-green {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
 
-.stage-box{position:relative;min-height:360px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
-.stage-img{max-width:100%;max-height:540px;border-radius:8px;display:block;object-fit:contain;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+    .btn-green:hover {
+      background: rgba(52, 211, 153, 0.26);
+    }
 
-/* Before/After Slider */
-.ba-wrap{position:relative;width:100%;max-width:640px;aspect-ratio:1/1;overflow:hidden;border-radius:10px;user-select:none;touch-action:none;background:#000}
-.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
-.ba-after{clip-path:inset(0 0 0 50%)}
-.ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.6);pointer-events:none}
-.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:900;box-shadow:0 3px 12px rgba(0,0,0,.4);cursor:ew-resize}
-.ba-label{position:absolute;top:10px;padding:3px 9px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700}
-.ba-label.left{left:10px}.ba-label.right{right:10px}
-.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-@media(max-width:600px){.side-grid{grid-template-columns:1fr}}
-.side-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
-.side-card img{width:100%;max-height:360px;object-fit:contain;border-radius:6px}
-.side-card span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
 
-.ver-strip{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 4px;margin-top:10px}
-.ver-item{flex:none;width:86px;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--surface);text-align:center;transition:.15s}
-.ver-item.active{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
-.ver-item img{width:100%;height:68px;object-fit:cover;display:block}
-.ver-item span{display:block;font-size:11px;font-weight:700;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .api-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
 
-/* Step 4: Derivative Cards */
-.deriv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.deriv-card{border:1.5px solid var(--line);border-radius:12px;padding:15px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:.15s}
-.deriv-card:hover{border-color:var(--primary);box-shadow:var(--shadow)}
-.deriv-card h3{margin:0;font-size:15.5px;font-weight:800}
-.deriv-card p{margin:0;font-size:13px;color:var(--muted)}
+    .api-dot.connected {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
 
-/* Loading overlay */
-.loader-overlay{position:absolute;inset:0;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(4px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:10;text-align:center;padding:20px}
-.loader-overlay.show{display:flex}
-.spinner{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+    /* Visual 3-Step Stepper Bar */
+    .stepper-bar {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-/* Modal & Drawer */
-.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
-.backdrop.open{display:flex}
-.modal{background:var(--surface);border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:90vh;overflow-y:auto}
-.modal h2{margin:0 0 6px;font-size:18px}
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
 
-.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:75;display:none}
-.drawer-backdrop.open{display:block}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--surface);border-left:1px solid var(--line);z-index:76;transform:translateX(100%);transition:.24s ease;display:flex;flex-direction:column}
-.drawer.open{transform:translateX(0)}
-.drawer-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.drawer-body{flex:1;overflow-y:auto;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
-.gal-item{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface2);display:flex;flex-direction:column}
-.gal-item img{width:100%;height:125px;object-fit:cover;cursor:pointer}
-.gal-meta{padding:7px 8px;font-size:12px}
-.gal-meta strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gal-acts{display:flex;gap:4px;margin-top:6px}
-.gal-acts button{flex:1;padding:4px 6px;font-size:11.5px;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+    .step-pill.active {
+      background: rgba(250, 204, 21, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.15);
+    }
 
-/* Toast */
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(24px);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:100;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .step-pill.done {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
 
-.empty-state{text-align:center;padding:34px 16px;color:var(--muted)}
-.empty-state .es-icon{font-size:44px;margin-bottom:8px}
-.footer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.notice-box{padding:11px 14px;border-radius:10px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);font-size:13px;color:var(--fg);margin-bottom:12px}
-</style>
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .step-pill.active .step-num {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .step-arrow {
+      color: #475569;
+      font-weight: 900;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 18px;
+      padding: 18px 20px;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    .step-card.highlight-card {
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .card-title .badge {
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    /* Domain Grid (8 Domains) */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .domain-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 11px;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: inherit;
+    }
+
+    .domain-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: #64748b;
+    }
+
+    .domain-btn.active {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .domain-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .domain-info strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .domain-info small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Highlight Recipes (4 One-Click Packs per Domain) */
+    .recipes-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+    }
+
+    .recipes-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .recipe-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 9px;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      font-family: inherit;
+      line-height: 1.3;
+    }
+
+    .recipe-chip:hover {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .recipe-chip.active {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.2);
+      color: #e0f2fe;
+    }
+
+    /* Step 2 Form Controls */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    textarea, input[type="text"], input[type="password"], select {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Segmented Text Toggle */
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #0f172a;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .seg-btn {
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card-hover);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Plain-language Nano Banana 3 Feature Switches */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .feature-item:hover {
+      border-color: #475569;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .feature-text small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    input:checked + .slider {
+      background: var(--accent);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(18px);
+      background: #0f172a;
+    }
+
+    /* Reference Image Slots */
+    .ref-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ref-slot {
+      background: #0f172a;
+      border: 1px dashed #475569;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s;
+      overflow: hidden;
+    }
+
+    .ref-slot:hover {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .ref-slot img {
+      width: 100%;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .ref-slot span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ref-remove {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #f87171;
+      border: 1px solid #475569;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      line-height: 16px;
+      cursor: pointer;
+    }
+
+    /* Right Column: Interactive Canvas Studio */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-banner {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(250, 204, 21, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .guide-banner strong {
+      color: #7dd3fc;
+    }
+
+    .canvas-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      flex: 1;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .tool-btn.active {
+      background: rgba(250, 204, 21, 0.2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Checkerboard Canvas Stage */
+    .canvas-stage {
+      position: relative;
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, #273549 25%, transparent 25%),
+        linear-gradient(-45deg, #273549 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #273549 75%),
+        linear-gradient(-45deg, transparent 75%, #273549 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    canvas#mainCanvas {
+      max-width: 100%;
+      max-height: 470px;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      cursor: grab;
+      touch-action: none;
+    }
+
+    canvas#mainCanvas.mask-mode {
+      cursor: crosshair;
+    }
+
+    canvas#mainCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Layer Chips Bar */
+    .layer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+    }
+
+    .layer-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .layer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .layer-chip.selected {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--accent);
+    }
+
+    .layer-chip.hidden-layer {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .eye-toggle {
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    /* Mask Quick Edit Bar */
+    .mask-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      border-radius: 10px;
+      padding: 9px 12px;
+      flex-wrap: wrap;
+    }
+
+    .mask-bar.visible {
+      display: flex;
+    }
+
+    /* Export Bar */
+    .export-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    /* Status Toast / Log */
+    .status-strip {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    pre.payload-view {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 11.5px;
+      color: #a5f3fc;
+      overflow-x: auto;
+      line-height: 1.45;
+      max-height: 360px;
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .guide-step-row {
+      display: flex;
+      gap: 12px;
+      background: var(--bg-card);
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .guide-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(15, 23, 42, 0.3);
+      border-top-color: #0f172a;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+      .export-bar {
+        grid-template-columns: 1fr;
+      }
+      .brand-title p {
+        display: none;
+      }
+      body.mobile-step-1 #step2Card,
+      body.mobile-step-1 #rightColumn {
+        display: none;
+      }
+      body.mobile-step-2 #step1Card,
+      body.mobile-step-2 #rightColumn {
+        display: none;
+      }
+      body.mobile-step-3 #leftColumn {
+        display: none;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="mobile-step-1">
 
-<header class="topbar">
-  <div class="topbar-in">
+  <!-- Top Navigation -->
+  <header>
     <div class="brand">
-      <div class="brand-logo">🍌</div>
-      <div>
-        <h1>Nano Banana AI 繪圖工作室 <span style="font-size:12px;color:var(--primary)">v3.0</span></h1>
-        <small>4 步驟流程引導・原生繪圖・連續修圖・塗鴉轉大作・角色三視圖</small>
+      <div class="brand-badge">🍌</div>
+      <div class="brand-title">
+        <h1>BananaLayer Studio <span class="tag">Nano Banana 3</span></h1>
+        <p>極簡三步全領域圖層繪圖工作站・支援 YouTube 封面安全區與無損局改</p>
       </div>
     </div>
-    <div class="top-actions">
-      <button type="button" class="pill-btn warn" id="apiBtn">🔑 設定 API Key</button>
-      <button type="button" class="pill-btn" id="galleryBtn">🖼️ 作品畫廊 <span class="badge" id="galCount">0</span></button>
-      <button type="button" class="pill-btn" id="themeBtn">🌙 深色</button>
+    <div class="header-actions">
+      <button class="btn btn-sm" onclick="openModal('guideModal')">📖 30秒上手導覽</button>
+      <button class="btn btn-sm" onclick="openModal('payloadModal')">{ } API 結構</button>
+      <button class="btn btn-sm" id="apiBtn" onclick="openModal('apiModal')">
+        <span class="api-dot" id="apiDot"></span>
+        <span id="apiBtnText">🔑 設定 API Key</span>
+      </button>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="stepper-wrap">
-  <nav class="stepper" aria-label="創作流程步驟">
-    <button type="button" class="step-btn active" data-step="1">
-      <span class="step-num">1</span>
-      <span class="step-meta"><strong>選主題與功能</strong><span>8 大領域 × 32 主題</span></span>
+  <!-- Visual 3-Step Stepper -->
+  <nav class="stepper-bar" aria-label="三步驟操作流程">
+    <button class="step-pill active" id="navStep1" onclick="goStep(1)">
+      <span class="step-num">1</span> 選主題亮點
     </button>
-    <button type="button" class="step-btn" data-step="2">
-      <span class="step-num">2</span>
-      <span class="step-meta"><strong>設定靈感與特色</strong><span>文字／圖生圖／塗鴉</span></span>
+    <span class="step-arrow">➔</span>
+    <button class="step-pill" id="navStep2" onclick="goStep(2)">
+      <span class="step-num">2</span> 填主角與特色
     </button>
-    <button type="button" class="step-btn" data-step="3">
-      <span class="step-num">3</span>
-      <span class="step-meta"><strong>成果與連續精修</strong><span>對比滑桿與對話修圖</span></span>
-    </button>
-    <button type="button" class="step-btn" data-step="4">
-      <span class="step-num">4</span>
-      <span class="step-meta"><strong>一鍵衍生與匯出</strong><span>三視圖／貼圖／海報</span></span>
+    <span class="step-arrow">➔</span>
+    <button class="step-pill" id="navStep3" onclick="goStep(3)">
+      <span class="step-num">3</span> 畫布局改與匯出
     </button>
   </nav>
-</div>
 
-<main>
-  <!-- STEP 1 -->
-  <section id="step-1" class="panel active">
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h2>步驟 1｜你想創作什麼主題？</h2>
-          <p>挑選 Nano Banana 最擅長的 8 大應用領域與 32 款熱門任務，點選即自動帶入最佳風格、比例與創作撇步。</p>
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Step 1 & Step 2 -->
+    <div class="left-column" id="leftColumn">
+
+      <!-- STEP 1: Domain & Highlight Recipes -->
+      <section class="step-card highlight-card" id="step1Card">
+        <div class="card-header">
+          <div class="card-title"><span class="badge">步驟 ①</span> 選擇創作主題與領域亮點</div>
+          <span style="font-size:12px; color:var(--accent); font-weight:700;" id="ratioBadge">比例 16:9</span>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="skipToStep2">跳過主題，直接自由創作 →</button>
-      </div>
 
-      <div class="search-row">
-        <div class="search-box">
-          <input type="text" id="themeSearch" placeholder="搜尋主題、風格或用途（例如：盲盒、海報、水墨、三視圖、去背）...">
-        </div>
-      </div>
+        <div class="domain-grid" id="domainGrid"></div>
 
-      <div class="chip-row" id="featureChips" aria-label="Nano Banana 特色篩選"></div>
-      <div class="chip-row" id="domainChips" aria-label="應用領域篩選"></div>
-
-      <div class="theme-grid" id="themeGrid"></div>
-
-      <div id="selectedTip" class="tip-banner" style="display:none">
-        <div>
-          <h3 id="tipTitle">💡 Nano Banana 創作小撇步</h3>
-          <p id="tipDesc"></p>
-        </div>
-        <button type="button" class="btn btn-primary" id="applyThemeBtn">套用此主題並前往步驟 2 →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- STEP 2 -->
-  <section id="step-2" class="panel">
-    <div class="grid-2">
-      <!-- Left: Input Origin -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>步驟 2｜設定創作起點與靈感</h2>
-            <p id="activeThemeLabel">目前模式：自由創作（可隨時回步驟 1 切換主題）</p>
+        <div class="recipes-box">
+          <div class="recipes-label">
+            <span id="recipeSectionTitle">✨ YouTube 封面頁・熱門亮點一鍵包</span>
+            <span style="color:var(--text-muted); font-weight:400;">點擊自動套用</span>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" data-goto="1">← 換主題</button>
+          <div class="recipe-grid" id="recipeGrid"></div>
         </div>
 
-        <div class="mode-tabs" role="tablist">
-          <button type="button" class="mode-tab active" data-origin="text">📝 純文字靈感</button>
-          <button type="button" class="mode-tab" data-origin="image">🖼️ 上傳參考圖</button>
-          <button type="button" class="mode-tab" data-origin="sketch">✏️ 互動塗鴉畫布</button>
+        <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-blue btn-sm" onclick="goStep(2)">下一步：填寫主角與特色 ➔</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Plain-Language Controls & Nano Banana 3 Features -->
+      <section class="step-card" id="step2Card">
+        <div class="card-header">
+          <div class="card-title"><span class="badge">步驟 ②</span> 描述主角與開啟核心特色</div>
+          <button class="btn btn-sm" onclick="fillRandomIdea()" title="隨機填入靈感">🎲 隨機靈感</button>
         </div>
 
-        <!-- Origin: Image Upload -->
-        <div id="origin-image" style="display:none;margin-bottom:14px">
-          <div class="dropzone" id="refDropzone">
-            <div>📤 點擊或拖放圖片到這裡（支援 JPG / PNG / WebP）</div>
-            <small style="color:var(--muted)">可作為「直接修圖底圖」、「角色外觀鎖定」或「風格參考」</small>
-            <input type="file" id="refFileInput" accept="image/*" hidden>
-            <div id="refPreviewWrap" style="display:none">
-              <img id="refPreviewImg" alt="參考圖預覽">
-              <div style="margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-                <button type="button" class="btn btn-outline btn-sm" id="sendRefToSketch">🖍️ 載入到塗鴉畫布紅筆圈改</button>
-                <button type="button" class="btn btn-outline btn-sm" id="clearRefBtn">清除參考圖</button>
-              </div>
-            </div>
-          </div>
-          <label class="field" style="margin-top:10px">
-            <span>參考圖用途</span>
-            <select id="refRole">
-              <option value="edit">以此圖為底圖，依下方描述修改畫面</option>
-              <option value="character">鎖定圖中角色五官、髮型與服裝，繪製新動作／新場景</option>
-              <option value="style">吸取此圖的色彩、筆觸與氛圍風格，重新創作新主題</option>
-              <option value="product">保持圖中商品外觀不變，替換全新商業攝影背景與打光</option>
+        <!-- Subject Prompt -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>畫面主角與場景描述</span>
+            <select id="aspectSelect" style="width:auto; padding:3px 8px; font-size:12px;" onchange="changeAspect(this.value)">
+              <option value="16:9">16:9 橫式封面</option>
+              <option value="9:16">9:16 直式短影音</option>
+              <option value="1:1">1:1 正方形商品/頭像</option>
+              <option value="4:3">4:3 簡報教學卡</option>
             </select>
-          </label>
+          </div>
+          <textarea id="promptInput" placeholder="例如：一位驚訝表情的科技開箱創作者，手持發光透明 AI 晶片，背景是深藍賽博工作室..."></textarea>
         </div>
 
-        <!-- Origin: Sketch Canvas -->
-        <div id="origin-sketch" style="display:none;margin-bottom:14px">
-          <div class="chip-row" id="sketchModeChips">
-            <button type="button" class="chip active" data-skmode="draft">草圖轉高質感完稿</button>
-            <button type="button" class="chip" data-skmode="3d">平面塗鴉轉 3D 渲染</button>
-            <button type="button" class="chip" data-skmode="product">工業產品草圖具象化</button>
-            <button type="button" class="chip" data-skmode="redcircle">🔴 紅筆圈選局部修改</button>
+        <!-- Text vs No-Text Switch -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>封面文字模式</span>
+            <span style="font-size:11px; color:var(--text-muted);">支援可編輯向量字層</span>
           </div>
-          <div class="canvas-tools">
-            <button type="button" class="color-dot active" data-color="#111827" style="background:#111827" title="黑筆"></button>
-            <button type="button" class="color-dot" data-color="#ef4444" style="background:#ef4444" title="紅筆（適合圈選修改區）"></button>
-            <button type="button" class="color-dot" data-color="#2563eb" style="background:#2563eb" title="藍筆"></button>
-            <button type="button" class="color-dot" data-color="#10b981" style="background:#10b981" title="綠筆"></button>
-            <button type="button" class="color-dot" data-color="#f59e0b" style="background:#f59e0b" title="黃筆"></button>
-            <button type="button" class="color-dot" data-color="#ffffff" style="background:#ffffff;border-color:#cbd5e1" title="白色橡皮擦"></button>
-            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700">
-              粗細 <input type="range" id="brushSize" min="2" max="24" value="5" style="width:76px">
+          <div class="seg-toggle">
+            <button type="button" class="seg-btn active" id="modeWithText" onclick="setTextMode(true)">✍️ 加入封面大字</button>
+            <button type="button" class="seg-btn" id="modeNoText" onclick="setTextMode(false)">🚫 純畫面無文字</button>
+          </div>
+          <div id="headlineFields" style="display:grid; grid-template-columns: 1.3fr 1fr; gap:7px;">
+            <input type="text" id="headlineInput" value="實測太震撼！" placeholder="主標題（建議 4~8 字）" oninput="renderCanvas()" />
+            <input type="text" id="subheadInput" value="Nano Banana 3 深度解析" placeholder="副標題（選填）" oninput="renderCanvas()" />
+          </div>
+        </div>
+
+        <!-- Multi-Reference Image Slots -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>參考圖一致性鎖定（選填，最多 14 張）</span>
+            <button type="button" class="btn btn-sm" style="padding:2px 8px; font-size:11px;" onclick="toggleMoreRefs()" id="moreRefsBtn">+ 展開更多槽位</button>
+          </div>
+          <div class="ref-slots" id="refSlotsGrid"></div>
+          <input type="file" id="refFileInput" accept="image/*" style="display:none;" onchange="handleRefUpload(event)" />
+        </div>
+
+        <!-- Plain-Language Feature Switches -->
+        <div class="form-group">
+          <div class="form-label"><span>Nano Banana 3 專屬繪圖特色開關</span></div>
+          <div class="feature-list">
+            <label class="feature-item">
+              <div class="feature-text">
+                <strong>🧩 智慧拆圖層（背景 / 特效 / 主體 / 文字）</strong>
+                <small>分離獨立圖層，可單獨拖曳移動與隱藏</small>
+              </div>
+              <div class="toggle-switch">
+                <input type="checkbox" id="featLayers" checked onchange="renderCanvas()" />
+                <span class="slider"></span>
+              </div>
             </label>
-            <button type="button" class="btn btn-outline btn-sm" id="loadBgToCanvas">📷 匯入底圖</button>
-            <input type="file" id="canvasBgInput" accept="image/*" hidden>
-            <button type="button" class="btn btn-outline btn-sm" id="undoSketch">↩️ 復原</button>
-            <button type="button" class="btn btn-outline btn-sm" id="clearSketch">🗑️ 清空</button>
+
+            <label class="feature-item">
+              <div class="feature-text">
+                <strong>✂️ 原生透明去背（RGBA Alpha 通道）</strong>
+                <small>移除背景，直接產出貼圖、Logo 或去背商品</small>
+              </div>
+              <div class="toggle-switch">
+                <input type="checkbox" id="featTransparent" onchange="toggleTransparentMode(this.checked)" />
+                <span class="slider"></span>
+              </div>
+            </label>
+
+            <div class="feature-item" style="cursor:default;">
+              <div class="feature-text">
+                <strong>🎨 鎖定品牌主色（精準 HEX 色碼）</strong>
+                <small>強制主視覺與標題框套用指定品牌色</small>
+              </div>
+              <div class="switch-wrap">
+                <input type="color" id="brandHexPicker" value="#facc15" style="width:30px; height:26px; border:none; background:none; cursor:pointer;" onchange="updateBrandHex(this.value)" />
+                <span id="brandHexLabel" style="font-size:11.5px; font-family:monospace; color:var(--accent);">#FACC15</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="featBrandColor" checked onchange="renderCanvas()" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <label class="feature-item">
+              <div class="feature-text">
+                <strong>🔍 聯網實景查證（Google Search Grounding）</strong>
+                <small>繪製真實地標、產品外觀或時事資訊時開啟</small>
+              </div>
+              <div class="toggle-switch">
+                <input type="checkbox" id="featSearch" />
+                <span class="slider"></span>
+              </div>
+            </label>
+
+            <label class="feature-item">
+              <div class="feature-text">
+                <strong>💎 4K 超清印刷畫質（4096px 升頻輸出）</strong>
+                <small>草稿測試建議關閉，定稿輸出大型海報再開啟</small>
+              </div>
+              <div class="toggle-switch">
+                <input type="checkbox" id="feat4K" />
+                <span class="slider"></span>
+              </div>
+            </label>
           </div>
-          <div class="canvas-frame">
-            <canvas id="sketchCanvas" width="640" height="360"></canvas>
-          </div>
-          <small style="display:block;margin-top:6px;color:var(--muted)">支援滑鼠與手機觸控繪圖。選用「紅筆圈選局部修改」時，先匯入底圖並用紅筆圈出目標，再於下方寫下想替換的內容。</small>
         </div>
 
-        <!-- Core Prompt -->
-        <label class="field">
-          <span>畫面核心描述<small>（用自然中文或英文皆可）</small></span>
-          <textarea id="mainPrompt" rows="4" placeholder="描述你想畫的主體、動作、環境、氛圍... 例如：一隻戴著復古飛行員護目鏡的柴犬，站在充滿雲海的飛船甲板上，金色夕陽灑在毛髮上"></textarea>
-        </label>
+        <!-- Primary Generate CTA -->
+        <button class="btn btn-accent" id="generateBtn" style="width:100%; padding:13px; font-size:15px;" onclick="generateArtwork()">
+          ⚡ 立即生成 Nano Banana 3 作品
+        </button>
+      </section>
+    </div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-          <button type="button" class="btn btn-outline btn-sm" id="enhancePromptBtn">✨ AI 擴寫優化靈感</button>
-          <button type="button" class="btn btn-outline btn-sm" id="randomIdeaBtn">🎲 隨機靈感</button>
-        </div>
-
+    <!-- Right Column: Step 3 Interactive Canvas & Export -->
+    <section class="right-column" id="rightColumn">
+      <div class="guide-banner">
         <div>
-          <span style="display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px">⚡ 結構填詞快選（點擊加入描述）：</span>
-          <div class="chip-row" id="quickBoostChips"></div>
+          <strong>步驟 ③ 畫布互動微調：</strong>
+          <span id="contextualTip">可直接拖曳移動「主體層」或「文字層」避開右下角 YouTube 12:34 時長遮擋區！</span>
         </div>
+        <button class="btn btn-sm" style="display:none;" id="mobileBackBtn" onclick="goStep(2)">⬅ 返回修改設定</button>
       </div>
 
-      <!-- Right: Nano Banana Features & Output -->
-      <div>
-        <div class="card">
-          <div class="card-head" style="margin-bottom:10px">
-            <div>
-              <h2>🎛️ Nano Banana 特色控制器</h2>
-              <p>自由開關雙風格融合、精準文字排版、角色鎖定與構圖設定。</p>
-            </div>
+      <div class="canvas-card">
+        <!-- Canvas Toolbar -->
+        <div class="canvas-toolbar">
+          <div class="tool-group">
+            <button class="tool-btn active" id="toolMoveBtn" onclick="setCanvasTool('move')">✋ 點選拖曳圖層</button>
+            <button class="tool-btn" id="toolMaskBtn" onclick="setCanvasTool('mask')">🖌️ 塗抹局部修改</button>
+            <button class="tool-btn active" id="ytSafeBtn" onclick="toggleYtSafe()">🛡️ YT 安全區參考線</button>
           </div>
-
-          <!-- Dual Style Fusion -->
-          <details class="feat-box" open>
-            <summary>🎨 雙風格融合器（Style Fusion）</summary>
-            <div class="fb-body">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-                <label class="field">
-                  <span>主藝術風格</span>
-                  <select id="style1"></select>
-                </label>
-                <label class="field">
-                  <span>輔融合風格（選填）</span>
-                  <select id="style2"></select>
-                </label>
-              </div>
-              <div id="fusionRatioWrap" style="display:none;margin-top:4px">
-                <div class="range-row">
-                  <span id="s1Label">主風格 70%</span>
-                  <input type="range" id="styleRatio" min="10" max="90" step="5" value="70">
-                  <span id="s2Label">輔風格 30%</span>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <!-- Typography / Text Rendering -->
-          <details class="feat-box" id="boxTypography">
-            <summary>🔤 精準畫面文字渲染（海報／封面排版）</summary>
-            <div class="fb-body">
-              <label class="field">
-                <span>畫面主標題文字<small>（留空則不加字）</small></span>
-                <input type="text" id="textMain" placeholder="例如：SUMMER COFFEE 或 仲夏爵士之夜">
-              </label>
-              <label class="field">
-                <span>副標題／日期標籤<small>（選填）</small></span>
-                <input type="text" id="textSub" placeholder="例如：2026.07.18 TAIPEI">
-              </label>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-                <label class="field">
-                  <span>字體質感</span>
-                  <select id="textStyle">
-                    <option value="現代極簡無襯線粗體">現代極簡粗體</option>
-                    <option value="復古襯線雜誌字體">復古雜誌襯線體</option>
-                    <option value="東方書法豪邁毛筆字">書法毛筆字</option>
-                    <option value="3D 立體霓虹發光字">3D 霓虹發光字</option>
-                    <option value="可愛圓潤手寫 POP 字">可愛手寫 POP 字</option>
-                  </select>
-                </label>
-                <label class="field">
-                  <span>排版位置</span>
-                  <select id="textPos">
-                    <option value="畫面上方留白區置中">上方置中</option>
-                    <option value="畫面中央醒目排版">中央醒目</option>
-                    <option value="畫面下方雜誌底欄">下方雜誌底欄</option>
-                    <option value="融入場景招牌或物體表面">融入場景招牌</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-          </details>
-
-          <!-- Character Consistency -->
-          <details class="feat-box" id="boxCharacter">
-            <summary>👤 角色一致性與三視圖設定</summary>
-            <div class="fb-body">
-              <label class="field">
-                <span>角色核心外觀鎖定<small>（髮型、服裝、固定配件）</small></span>
-                <input type="text" id="charLock" placeholder="例如：銀色短髮少女、琥珀色眼睛、深藍連帽外套與金色耳環">
-              </label>
-              <label class="field">
-                <span>角色輸出格式</span>
-                <select id="charLayout">
-                  <option value="single">單張完整場景圖</option>
-                  <option value="turnaround">標準角色三視圖（正面／側面／背面全身設定稿）</option>
-                  <option value="stickers9">3×3 九宮格角色表情貼圖（9種生動表情）</option>
-                  <option value="outfit">角色換裝展示圖（同一角色不同穿搭）</option>
-                </select>
-              </label>
-            </div>
-          </details>
-
-          <!-- Composition & Purity -->
-          <details class="feat-box" open>
-            <summary>📐 畫幅比例、光影與純淨構圖</summary>
-            <div class="fb-body">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-                <label class="field">
-                  <span>畫幅比例</span>
-                  <select id="aspectRatio">
-                    <option value="1:1">1:1 正方形（滿版萬用）</option>
-                    <option value="16:9">16:9 寬螢幕（封面／電影）</option>
-                    <option value="9:16">9:16 直式（限動／手機壁紙）</option>
-                    <option value="4:3">4:3 橫式（簡報／攝影）</option>
-                    <option value="3:4">3:4 直式（海報／人像）</option>
-                  </select>
-                </label>
-                <label class="field">
-                  <span>光影氛圍</span>
-                  <select id="lighting">
-                    <option value="">自動依主題搭配</option>
-                    <option value="黃金時刻溫暖逆光">黃金時刻逆光</option>
-                    <option value="商業攝影柔光棚燈">專業柔光棚燈</option>
-                    <option value="電影級冷暖對比光影">電影級冷暖光</option>
-                    <option value="賽博霓虹雨夜反光">賽博霓虹夜光</option>
-                    <option value="清晨柔和自然窗光">自然晨間窗光</option>
-                  </select>
-                </label>
-              </div>
-              <label class="toggle-row">
-                <span>🖼️ 強制滿版構圖（無白邊、無畫框、無相框）</span>
-                <input type="checkbox" id="fullBleed" checked>
-              </label>
-              <label class="toggle-row">
-                <span>🚫 禁止多餘文字與浮水印（僅在上方填入標題時出字）</span>
-                <input type="checkbox" id="noExtraText" checked>
-              </label>
-            </div>
-          </details>
+          <div class="tool-group">
+            <button class="tool-btn" onclick="resetLayerPositions()">↺ 重置位置</button>
+          </div>
         </div>
 
-        <!-- Prompt Preview & Generate Action -->
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
-            <strong style="font-size:14px">📋 即時組合 Nano Banana 指令</strong>
-            <button type="button" class="btn btn-outline btn-sm" id="copyPromptBtn">📋 複製指令</button>
-          </div>
-          <div class="prompt-preview" id="compiledPrompt"></div>
-          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-            <button type="button" class="btn btn-accent btn-block" id="generateBtn" style="flex:2;min-width:200px">🍌 立即生成圖像（Nano Banana）</button>
-          </div>
-          <small style="display:block;margin-top:8px;color:var(--muted)" id="genHint">提示：填入 Gemini API Key 可直接生圖；未填 Key 亦可點擊「複製指令」直接貼到 Gemini 使用，或開啟內建預覽卡片體驗完整流程。</small>
+        <!-- Mask Quick Edit Bar (Visible when Brush is active) -->
+        <div class="mask-bar" id="maskBar">
+          <span style="font-size:12.5px; font-weight:800; color:#fca5a5;">🖌️ 塗白區＝修改處（黑區保留）：</span>
+          <input type="text" id="maskEditPrompt" placeholder="輸入局部修改指令，例如：把主角手上的物品換成金色獎盃" style="flex:1; min-width:190px; padding:6px 10px; font-size:12.5px;" />
+          <button class="btn btn-accent btn-sm" onclick="applyMaskEdit()">✨ 僅重繪塗抹區</button>
+          <button class="btn btn-sm" onclick="clearMask()">清除塗抹</button>
+        </div>
+
+        <!-- Interactive Stage -->
+        <div class="canvas-stage">
+          <canvas id="mainCanvas" width="960" height="540"></canvas>
+        </div>
+
+        <!-- 4-Layer Inspector -->
+        <div class="layer-bar">
+          <span style="font-size:12px; font-weight:800; color:var(--text-muted);">圖層管理（點擊選取／眼睛隱藏）：</span>
+          <div class="layer-pills" id="layerPills"></div>
+        </div>
+
+        <!-- One-Click Exports -->
+        <div class="export-bar">
+          <button class="btn btn-accent" onclick="exportFullPNG()">⬇️ 下載完整成品 PNG（自動去參考線）</button>
+          <button class="btn btn-green" onclick="exportAlphaPNG()">✂️ 下載透明去背 PNG（Alpha 層）</button>
+          <button class="btn btn-blue" onclick="exportEditableSVG()">📐 下載可編輯文字 SVG</button>
+        </div>
+
+        <div class="status-strip">
+          <span id="statusText">🟢 就緒：已載入「YouTube 封面頁」安全區與四層可拖曳畫布</span>
+          <span id="modeBadge">模式：本機即時合成預覽（填入 API Key 可啟用雲端生圖）</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- STEP 3 -->
-  <section id="step-3" class="panel">
-    <div class="grid-2">
-      <!-- Left: Visual Stage -->
-      <div class="card">
-        <div class="stage-bar">
-          <div>
-            <h2 style="margin:0;font-size:18px">步驟 3｜成果檢視與對比</h2>
-            <small id="stageStatus" style="color:var(--muted)">尚未生成作品</small>
-          </div>
-          <div class="view-tabs" id="viewTabs">
-            <button type="button" class="active" data-view="single">單圖</button>
-            <button type="button" data-view="slider">Before / After 滑桿</button>
-            <button type="button" data-view="side">並列對比</button>
-          </div>
-        </div>
-
-        <div class="stage-box" id="stageBox">
-          <div class="loader-overlay" id="stageLoader">
-            <div class="spinner"></div>
-            <strong id="loaderMsg">Nano Banana 正在繪製中...</strong>
-            <small style="color:var(--muted)">原生多模態圖像生成通常需要 5～15 秒</small>
-          </div>
-          <div id="stageContent" style="width:100%;display:flex;justify-content:center">
-            <div class="empty-state">
-              <div class="es-icon">🎨</div>
-              <strong>目前還沒有作品</strong>
-              <p>請先到步驟 2 輸入靈感並點擊「立即生成圖像」，或上傳一張圖片直接修圖。</p>
-              <button type="button" class="btn btn-primary btn-sm" data-goto="2">前往步驟 2 開始創作</button>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:12px">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="font-size:13px;color:var(--muted)">版本歷程（點選切換，右鍵或按鈕設為對比原圖）</strong>
-            <button type="button" class="btn btn-outline btn-sm" id="setCompareBaseBtn" style="display:none">📌 設目前版本為 Before 基準</button>
-          </div>
-          <div class="ver-strip" id="versionStrip"></div>
-        </div>
+  <!-- Modal 1: API Key Settings -->
+  <div class="modal-backdrop" id="apiModal" onclick="closeModalOnBg(event, 'apiModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🔑 Gemini API 串接設定（本機安全儲存）</h3>
+        <button class="btn btn-sm" onclick="closeModal('apiModal')">✕</button>
       </div>
-
-      <!-- Right: Conversational Refinement -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>🪄 對話式連續精修</h2>
-            <p>輸入一句話即可基於目前版本微調，每次精修都會自動保留歷史版本方便前後對比。</p>
-          </div>
-        </div>
-
-        <div class="chip-row" id="refineChips"></div>
-
-        <label class="field">
-          <span>告訴 Nano Banana 你想怎麼修改這張圖</span>
-          <textarea id="refineInput" rows="3" placeholder="例如：把背景改成雨後的東京澀谷霓虹街道，主角手裡多拿一杯熱咖啡，保持人物臉部與衣服完全一致"></textarea>
-        </label>
-
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <button type="button" class="btn btn-primary btn-block" id="refineBtn">✨ 送出精修指令（基於目前版本）</button>
-          <button type="button" class="btn btn-outline btn-block" id="sendStageToSketch">🖍️ 帶回步驟 2 塗鴉畫布「紅筆圈選局部修改」</button>
-        </div>
-
-        <div class="footer-bar">
-          <button type="button" class="btn btn-outline btn-sm" data-goto="2">← 回步驟 2 調整設定</button>
-          <button type="button" class="btn btn-accent btn-sm" data-goto="4">前往步驟 4 一鍵衍生與匯出 →</button>
-        </div>
+      <p style="font-size:13px; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+        您的 API Key 僅儲存在瀏覽器本機 <code>localStorage</code>，不會上傳至任何第三方伺服器，適合直接部署於 GitHub Pages 使用。未填寫時仍可使用離線互動合成預覽與全部匯出功能。
+      </p>
+      <div class="form-group">
+        <label class="form-label"><span>Gemini API Key</span></label>
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
       </div>
-    </div>
-  </section>
-
-  <!-- STEP 4 -->
-  <section id="step-4" class="panel">
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h2>步驟 4｜一鍵衍生套圖與匯出</h2>
-          <p>以目前的成品作為基準圖，發揮 Nano Banana 角色與視覺一致性優勢，一鍵延伸為系列商業與文創素材。</p>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" data-goto="3">← 返回步驟 3 精修</button>
+      <div class="form-group">
+        <label class="form-label"><span>Nano Banana 3 繪圖模型版本</span></label>
+        <select id="modelSelect">
+          <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview（Nano Banana 3 極速標準版・推薦）</option>
+          <option value="gemini-3-pro-image-preview">gemini-3-pro-image-preview（Nano Banana 3 Pro 旗艦精修版）</option>
+        </select>
       </div>
-
-      <div id="step4PreviewBar" style="display:flex;gap:14px;align-items:center;padding:12px;background:var(--surface2);border-radius:12px;margin-bottom:16px;flex-wrap:wrap">
-        <img id="step4Thumb" alt="目前作品縮圖" style="width:76px;height:76px;border-radius:10px;object-fit:cover;display:none;border:1px solid var(--line)">
-        <div style="flex:1;min-width:200px">
-          <strong id="step4Title">尚未選擇基準作品</strong>
-          <p id="step4Sub" style="margin:3px 0 0;font-size:13px;color:var(--muted)">完成步驟 2 或步驟 3 生成後，即可直接下載高清 PNG 或執行下方一鍵衍生。</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn btn-primary btn-sm" id="downloadPngBtn">⬇️ 下載高清 PNG</button>
-          <button type="button" class="btn btn-outline btn-sm" id="copyFinalPromptBtn">📋 複製完整指令</button>
-          <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">💾 匯出專案 JSON</button>
-        </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn" onclick="clearApiKey()">清除 Key</button>
+        <button class="btn btn-accent" onclick="saveApiKey()">💾 儲存並啟用</button>
       </div>
-
-      <h3 style="margin:0 0 10px;font-size:15.5px">🚀 一鍵衍生系列創作（自動鎖定目前視覺與角色）</h3>
-      <div class="deriv-grid" id="derivGrid"></div>
-    </div>
-  </section>
-</main>
-
-<!-- API Settings Modal -->
-<div class="backdrop" id="apiModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h2 id="apiModalTitle">🔑 Gemini / Nano Banana API 設定</h2>
-      <button type="button" class="btn btn-outline btn-sm" id="closeApiModal">✕</button>
-    </div>
-    <div class="notice-box">
-      <strong>🔒 隱私與部署說明：</strong>此檔案為純前端單頁應用程式，可直接上傳至 <b>GitHub Pages</b> 執行。您的 API Key 僅儲存在本機瀏覽器的 <code>localStorage</code>，請求會直接發送至 Google 官方 API，不經過任何第三方伺服器。
-    </div>
-    <label class="field">
-      <span>Google Gemini API Key <small><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary)">前往 AI Studio 免費取得 ↗</a></small></span>
-      <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
-    </label>
-    <label class="field">
-      <span>Nano Banana 繪圖模型</span>
-      <select id="imgModelSelect">
-        <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview（Nano Banana 2 推薦）</option>
-        <option value="gemini-2.5-flash-image">gemini-2.5-flash-image（Nano Banana 穩定版）</option>
-        <option value="gemini-3-pro-image-preview">gemini-3-pro-image-preview（Nano Banana Pro 高精細）</option>
-        <option value="custom">自訂模型 ID...</option>
-      </select>
-    </label>
-    <label class="field" id="customImgModelWrap" style="display:none">
-      <span>自訂繪圖模型 ID</span>
-      <input type="text" id="customImgModel" placeholder="例如：gemini-2.5-flash-image-preview">
-    </label>
-    <label class="field">
-      <span>AI 提示詞擴寫模型</span>
-      <select id="textModelSelect">
-        <option value="gemini-3-flash-preview">gemini-3-flash-preview（極速推薦）</option>
-        <option value="gemini-2.5-flash">gemini-2.5-flash（穩定版）</option>
-        <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview（深度細節）</option>
-      </select>
-    </label>
-    <label class="toggle-row">
-      <span>🧪 無 API Key 時啟用「本地模擬預覽模式」（方便測試流程與對比滑桿）</span>
-      <input type="checkbox" id="demoFallbackToggle" checked>
-    </label>
-    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
-      <button type="button" class="btn btn-outline" id="clearApiKeyBtn">清除 Key</button>
-      <button type="button" class="btn btn-primary" id="saveApiBtn">💾 儲存設定</button>
     </div>
   </div>
-</div>
 
-<!-- History Gallery Drawer -->
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="galleryDrawer" aria-label="作品畫廊">
-  <div class="drawer-head">
-    <strong style="font-size:16px">🖼️ 作品畫廊（本機保存）</strong>
-    <div style="display:flex;gap:6px">
-      <button type="button" class="btn btn-outline btn-sm" id="clearGalleryBtn">清空</button>
-      <button type="button" class="btn btn-outline btn-sm" id="closeGalleryBtn">✕</button>
+  <!-- Modal 2: 30-Second Quick Guide -->
+  <div class="modal-backdrop" id="guideModal" onclick="closeModalOnBg(event, 'guideModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📖 30 秒極簡三步上手導覽</h3>
+        <button class="btn btn-sm" onclick="closeModal('guideModal')">✕</button>
+      </div>
+      <div class="guide-steps">
+        <div class="guide-step-row">
+          <div class="guide-step-num">1</div>
+          <div>
+            <strong style="font-size:14px;">選主題與「領域亮點一鍵包」</strong>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">從 YouTube 封面、電商海報、角色三視圖等 8 大領域中點選需求，系統會自動設定最佳比例與安全區參考線。</p>
+          </div>
+        </div>
+        <div class="guide-step-row">
+          <div class="guide-step-num">2</div>
+          <div>
+            <strong style="font-size:14px;">填主角、切換有無文字與核心特色</strong>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">輸入畫面描述，可一鍵切換「加入封面大字」或「純畫面無文字」，並開啟智慧拆圖層、透明去背或品牌主色鎖定。</p>
+          </div>
+        </div>
+        <div class="guide-step-row">
+          <div class="guide-step-num">3</div>
+          <div>
+            <strong style="font-size:14px;">畫布直接拖曳圖層／塗抹局改並匯出</strong>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">在右側畫布直接拖曳「主體層」或「文字層」調整構圖，或用畫筆塗抹局部修改；匯出 PNG 時會自動隱藏輔助線。</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-accent" style="width:100%;" onclick="closeModal('guideModal')">開始創作 ➔</button>
     </div>
   </div>
-  <div class="drawer-body" id="galleryGrid"></div>
-</aside>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Modal 3: Live API Payload Inspector -->
+  <div class="modal-backdrop" id="payloadModal" onclick="closeModalOnBg(event, 'payloadModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>{ } Nano Banana 3 即時 API 請求結構預覽</h3>
+        <button class="btn btn-sm" onclick="closeModal('payloadModal')">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+        系統會根據您目前勾選的「智慧拆圖層、二值遮罩、參考圖槽、Google Search 聯網與 4K 升頻」自動組裝以下 JSON Payload：
+      </p>
+      <pre class="payload-view" id="payloadPreview"></pre>
+    </div>
+  </div>
 
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-  /* ================= DATA: 8 Domains x 32 Themes ================= */
-  const DOMAINS = [
-    { id:'all', name:'🌟 全部領域' },
-    { id:'ecom', name:'🛍️ 電商商業攝影' },
-    { id:'toy', name:'🎁 公仔盲盒文創' },
-    { id:'poster', name:'📰 海報排版社群' },
-    { id:'char', name:'🧸 角色 IP 與貼圖' },
-    { id:'portrait', name:'📸 人像時尚寫真' },
-    { id:'space', name:'🏠 室內建築空間' },
-    { id:'info', name:'📊 資訊圖表插畫' },
-    { id:'art', name:'🎨 藝術跨風格融合' }
-  ];
-
-  const FEATURES = [
-    { id:'all', name:'全部特色' },
-    { id:'text', name:'🔤 精準文字排版' },
-    { id:'consistency', name:'👤 角色一致性' },
-    { id:'fusion', name:'🎨 雙風格融合' },
-    { id:'sketch', name:'✏️ 塗鴉轉大作' },
-    { id:'edit', name:'🪄 局部修圖換景' },
-    { id:'photo', name:'📸 商業光影棚拍' }
-  ];
-
-  const STYLES = [
-    { id:'', name:'（自動／不指定）', en:'' },
-    { id:'photo', name:'商業棚拍寫實攝影', en:'commercial studio photography, ultra sharp, natural reflections, 85mm lens' },
-    { id:'blindbox', name:'3D 潮玩盲盒公仔（Pop Mart 質感）', en:'3D designer vinyl blind box toy, matte PVC and glossy accents, C4D Octane render, soft studio rim light' },
-    { id:'ink_zao', name:'當代抽象水墨（趙無極風格）', en:'contemporary abstract ink and oil painting inspired by Zao Wou-Ki, sweeping luminous washes, cosmic depth, poetic brushwork' },
-    { id:'cubism', name:'立體派幾何解構（Cubism）', en:'modern cubism art style, fragmented geometric planes, multi-perspective composition, rich textured brushwork' },
-    { id:'popart', name:'普普藝術撞色（Pop Art）', en:'vibrant Pop Art illustration, bold halftone dots, crisp outlines, high-contrast saturated color blocks' },
-    { id:'surreal', name:'超現實主義夢境（Surrealism）', en:'surrealist fine art painting, dreamlike impossible architecture, poetic symbolism, luminous atmosphere' },
-    { id:'expressionism', name:'表現主義濃厚筆觸（Expressionism）', en:'expressive impasto oil painting, dramatic emotional brushstrokes, intense color harmony' },
-    { id:'fauvism', name:'野獸派高飽和色彩（Fauvism）', en:'Fauvism painting style, bold uninhibited colors, energetic painterly strokes, joyful chromatic contrast' },
-    { id:'steampunk', name:'蒸汽龐克黃銅機械（Steampunk）', en:'intricate steampunk aesthetic, polished brass gears, Victorian leather and glowing vacuum tubes, atmospheric steam' },
-    { id:'mosaic', name:'馬賽克彩繪鑲嵌（Mosaic Art）', en:'luminous stained glass and ceramic mosaic art, intricate tesserae tiles, jewel-toned light reflections' },
-    { id:'graffiti', name:'街頭塗鴉潮流藝術（Graffiti Art）', en:'dynamic urban street graffiti mural style, spray paint textures, bold drips, electric neon accents' },
-    { id:'anime', name:'精緻日系賽璐珞動畫', en:'high-budget Japanese anime feature film still, luminous cel shading, delicate atmospheric lighting' },
-    { id:'clay', name:'黏土定格微縮世界', en:'handcrafted polymer clay stop-motion miniature diorama, visible subtle fingerprints, tilt-shift macro photography' },
-    { id:'editorial', name:'極簡平面雜誌設計', en:'Swiss minimalist graphic editorial design, crisp grid typography, tactile paper grain, refined negative space' },
-    { id:'watercolor', name:'手繪透明水彩插畫', en:'delicate hand-painted watercolor and ink line illustration, organic pigment blooms, warm textured cotton paper' }
-  ];
-
-  const THEMES = [
-    // 1. 電商商業攝影
-    { id:'ecom1', domain:'ecom', feat:['photo','edit'], title:'精品去背與極簡棚拍', ratio:'1:1', origin:'image', style1:'photo', style2:'', light:'商業攝影柔光棚燈',
-      desc:'保留商品精確輪廓與材質反光，置於高質感幾何石台或純淨柔光棚景。',
-      prompt:'一瓶琥珀色玻璃精萃香水擺放在溫潤米白洞石幾何底座上，周圍有柔和自然窗影與細緻水珠光斑，頂級商業靜物攝影，極致材質銳利度',
-      tip:'建議在步驟 2 切換至「上傳參考圖」並選「保持商品外觀替換背景」，Nano Banana 能精準保留包裝細節與文字！' },
-    { id:'ecom2', domain:'ecom', feat:['photo'], title:'極簡自然美妝場景', ratio:'3:4', origin:'text', style1:'photo', style2:'', light:'清晨柔和自然窗光',
-      desc:'結合水波紋、乾燥花影與晨光的高級保養品情境主圖。',
-      prompt:'極簡磨砂玻璃保養品瓶身立於清澈淺水鏡面上，微風吹起同心圓漣漪，柔和晨光穿過綠葉投射斑駁光影，高端自然系護膚品廣告攝影',
-      tip:'搭配「步驟 3 對話式精修」可一鍵把背景從水波紋換成沙灘、大理石或雪地，快速產出多組 A/B 測試素材。' },
-    { id:'ecom3', domain:'ecom', feat:['photo'], title:'美食微距商業特寫', ratio:'4:3', origin:'text', style1:'photo', style2:'', light:'黃金時刻溫暖逆光',
-      desc:'令人垂涎的熱氣、醬汁光澤與淺景深餐桌氛圍照。',
-      prompt:'剛出爐的焦糖肉桂捲特寫，溫熱糖霜緩緩流下，空氣中飄散細微熱氣與糖粉，深胡桃木餐桌旁配一杯拿鐵拉花，微距商業美食攝影',
-      tip:'在快選晶片中加入「微距特寫」、「淺景深散景」可讓食物光澤更有立體食慾感。' },
-    { id:'ecom4', domain:'ecom', feat:['photo','consistency'], title:'服飾穿搭型錄棚拍', ratio:'3:4', origin:'image', style1:'photo', style2:'', light:'商業攝影柔光棚燈',
-      desc:'讓同一位模特兒或服裝單品快速切換不同穿搭與外拍場景。',
-      prompt:'時尚亞裔模特兒身穿燕麥色亞麻寬版西裝外套搭配白T恤，站在極簡清水模建築中庭，自然側光勾勒布料紋理，高階服飾品牌 Lookbook',
-      tip:'若上傳服裝平拍圖，請於參考圖用途選「底圖修改」並描述模特兒姿態，即可生成上身穿搭效果。' },
-
-    // 2. 公仔盲盒文創
-    { id:'toy1', domain:'toy', feat:['consistency','photo'], title:'3D 潮玩盲盒公仔', ratio:'1:1', origin:'text', style1:'blindbox', style2:'', light:'商業攝影柔光棚燈',
-      desc:'圓潤 Q 版比例、霧面 PVC 與亮漆點綴的潮流收藏盒玩。',
-      prompt:'一隻穿著復古太空服、懷抱迷你珍珠奶茶的 Q 版橘貓盲盒公仔，圓潤大眼、霧面 PVC 材質與局部珍珠光澤漆面，乾淨淺奶油色漸層背景',
-      tip:'生成後可到「步驟 4 一鍵衍生」直接產出此公仔的「三視圖設定稿」與「3×3 表情貼圖」！' },
-    { id:'toy2', domain:'toy', feat:['sketch','photo'], title:'黏土定格微縮世界', ratio:'1:1', origin:'text', style1:'clay', style2:'', light:'清晨柔和自然窗光',
-      desc:'充滿手工溫度的袖珍場景，適合品牌故事與節慶賀圖。',
-      prompt:'手工黏土製作的迷你台灣夜市滷味攤微縮模型，發光的小燈籠、冒著棉花熱氣的鍋子、可愛的黏土老闆，移軸微距攝影，溫暖治癒氛圍',
-      tip:'搭配步驟 2 的「互動塗鴉畫布 → 平面轉 3D」，隨手畫個小屋草圖就能變成超療癒黏土微縮場景。' },
-    { id:'toy3', domain:'toy', feat:['consistency','text'], title:'壓克力立牌與吊飾設計', ratio:'1:1', origin:'text', style1:'anime', style2:'blindbox', light:'商業攝影柔光棚燈',
-      desc:'透明厚壓克力邊緣折射、專屬底座插槽的周邊打樣預覽。',
-      prompt:'一款精緻的雙層透明壓克力角色立牌實物攝影，立牌內印有可愛奇幻貓耳魔法師少女，透明切邊帶有彩色光線折射，插在星形壓克力底座上，置於木質書桌',
-      tip:'適合文創創作者在開模打樣前，直接用 Nano Banana 預覽實體立牌與包裝質感。' },
-    { id:'toy4', domain:'toy', feat:['fusion'], title:'復古軟膠搪膠玩具', ratio:'1:1', origin:'text', style1:'blindbox', style2:'popart', light:'電影級冷暖對比光影',
-      desc:'日式 Sofubi 軟膠光澤、漸層噴漆與復古怪獸潮流感。',
-      prompt:'復古日式 Sofubi 軟膠小恐龍怪獸公仔，半透明薄荷綠結合螢光橘紅漸層噴漆塗裝，表面有細緻軟膠亮澤反光，潮流玩具展示棚拍',
-      tip:'拉動步驟 2 的「雙風格融合滑桿」，可自由調整 3D 實體質感與普普配色的混合比例。' },
-
-    // 3. 海報排版社群
-    { id:'poster1', domain:'poster', feat:['text'], title:'電影感活動主視覺海報', ratio:'3:4', origin:'text', style1:'editorial', style2:'photo', light:'電影級冷暖對比光影',
-      desc:'發揮 Nano Banana 超強文字渲染力，將標題與電影畫面完美融合。',
-      prompt:'仲夏夜晚的戶外露天音樂節主視覺，復古霓虹燈串照亮人群與山谷剪影，深藍夜空與暖橘舞台光形成強烈對比，留有優雅的雜誌排版空間',
-      textMain:'SUMMER JAZZ', textSub:'2026.08.15 TAIPEI',
-      tip:'請在步驟 2 展開「精準畫面文字渲染」修改你的主標題與日期，中英文短標題準確率最高！' },
-    { id:'poster2', domain:'poster', feat:['text','photo'], title:'質感咖啡廳菜單與立牌', ratio:'3:4', origin:'text', style1:'editorial', style2:'watercolor', light:'清晨柔和自然窗光',
-      desc:'手繪咖啡插圖搭配俐落字體排版的精品餐飲宣傳頁。',
-      prompt:'復古紙質感的精品手沖咖啡廳季節限定海報，畫面中央繪有一杯冰滴咖啡與新鮮橙片水彩插圖，四周設計典雅的極簡線框與排版留白',
-      textMain:'ORANGE COLD BREW', textSub:'季節限定・限量供應',
-      tip:'若畫面文字有細微筆畫偏差，可在步驟 3 用「對話式精修」直接指令：「將標題文字修正為清晰銳利的字體」。' },
-    { id:'poster3', domain:'poster', feat:['text'], title:'IG 知識圖文與貼文封面', ratio:'1:1', origin:'text', style1:'editorial', style2:'', light:'商業攝影柔光棚燈',
-      desc:'吸睛高點擊率的社群圖文首圖，兼顧視覺焦點與留白易讀性。',
-      prompt:'現代感知識型社群封面設計，溫潤米灰紙紋背景搭配俐落的幾何色塊與極簡 3D 玻璃思維球體，整體平衡乾淨且富有設計感',
-      textMain:'AI 設計實戰筆記', textSub:'3 分鐘掌握核心工作流',
-      tip:'1:1 正方形滿版構圖最適合 IG 與 Facebook 貼文，系統已自動開啟「滿版無邊框」設定。' },
-    { id:'poster4', domain:'poster', feat:['text','photo'], title:'YouTube 高點擊寬幅縮圖', ratio:'16:9', origin:'text', style1:'photo', style2:'popart', light:'電影級冷暖對比光影',
-      desc:'16:9 強對比構圖、誇張戲劇光影與清晰吸睛標題區。',
-      prompt:'科技感 YouTube 影片縮圖構圖，左側是一位露出驚喜表情的創作者手持發光透明平板，右側懸浮多張飛舞的藝術畫作與金色光束，高對比電影調色',
-      textMain:'10X 創作神器', textSub:'NANO BANANA 實測',
-      tip:'縮圖文字建議控制在 4～8 個字內，並選擇「3D 霓虹發光字」或「現代極簡粗體」最具視覺衝擊。' },
-
-    // 4. 角色 IP 與貼圖
-    { id:'char1', domain:'char', feat:['consistency'], title:'角色正／側／背三視圖', ratio:'16:9', origin:'text', style1:'anime', style2:'', light:'商業攝影柔光棚燈',
-      desc:'專為遊戲、動畫與 IP 設計的角色設定稿，維持服飾比例完全一致。',
-      prompt:'奇幻蒸汽龐克風格的少年探險家角色設定，頭戴黃銅護目鏡、身穿深綠短斗篷與皮革工具腰帶，乾淨純淺灰工作背景，專業角色設計表',
-      charLock:'棕色微捲短髮少年、黃銅護目鏡、深綠短斗篷、棕色皮革工具腰帶與長靴', charLayout:'turnaround',
-      tip:'系統已自動為您切換至「標準角色三視圖」模式！若已有角色圖片，可在步驟 2 上傳並鎖定外觀。' },
-    { id:'char2', domain:'char', feat:['consistency'], title:'3×3 九宮格角色表情貼圖', ratio:'1:1', origin:'text', style1:'anime', style2:'watercolor', light:'商業攝影柔光棚燈',
-      desc:'一次產出 9 種喜怒哀樂表情包，適合 LINE 貼圖與社群回覆。',
-      prompt:'可愛圓潤的橘白花貓咪吉祥物，繫著紅色小領巾，呈現開心大笑、比讚、驚訝、哭哭、生氣、打瞌睡、冒愛心、思考、加油共 9 種超生動表情，純白背景清晰留白好裁切',
-      charLock:'圓潤橘白花貓咪、紅色小領巾、Q版粗線條手繪風', charLayout:'stickers9',
-      tip:'生成完九宮格後，可點「步驟 3 精修」調整單一表情，或輸入「加上可愛白色外框描邊方便製作貼圖」。' },
-    { id:'char3', domain:'char', feat:['consistency','fusion'], title:'繪本主角與故事場景', ratio:'4:3', origin:'text', style1:'watercolor', style2:'', light:'清晨柔和自然窗光',
-      desc:'溫馨細膩的童書水彩筆觸，保持主角特徵連貫繪製多頁插畫。',
-      prompt:'穿著黃色雨衣與紅雨靴的小女孩撐著透明雨傘，與一隻發光的小藍鯨在倒映著星空的水窪旁相遇，溫暖夢幻兒童繪本水彩插畫',
-      charLock:'齊瀏海短髮小女孩、亮黃色連帽雨衣、紅色小雨靴', charLayout:'single',
-      tip:'固定步驟 2 的「角色核心外觀鎖定」欄位，搭配步驟 4「切換新場景」，就能畫出一整本連貫繪本！' },
-    { id:'char4', domain:'char', feat:['consistency','edit'], title:'角色換裝造型展示', ratio:'16:9', origin:'image', style1:'anime', style2:'editorial', light:'商業攝影柔光棚燈',
-      desc:'鎖定同一位角色的五官與髮型，一鍵展示多套風格穿搭。',
-      prompt:'同一位角色橫向並列展示三套不同風格穿搭：左為俐落都會風衣、中為機能街頭工裝、右為優雅晚宴禮服，角色五官髮型完全一致，時尚設定稿',
-      charLock:'銀色及肩短髮少女、琥珀色瞳孔、溫柔自信微笑', charLayout:'outfit',
-      tip:'上傳您既有的角色圖並將用途設為「鎖定角色五官與服裝」，就能體驗 Nano Banana 最強的換裝一致性。' },
-
-    // 5. 人像時尚寫真
-    { id:'port1', domain:'portrait', feat:['photo','text'], title:'時尚雜誌封面大片', ratio:'3:4', origin:'text', style1:'photo', style2:'editorial', light:'商業攝影柔光棚燈',
-      desc:'頂級棚燈輪廓光、細膩皮膚質感與雜誌封面排版美學。',
-      prompt:'高級時裝雜誌封面人像攝影，氣質優雅的東方女性身穿雕塑感象牙白絲綢風衣，微風輕拂髮絲，極簡暖灰棚景，哈蘇中片幅細膩膚質與光澤',
-      textMain:'VOGUE STYLE', textSub:'AUTUMN ISSUE 2026',
-      tip:'若不需要封面字樣，把步驟 2「畫面主標題文字」清空即可獲得純淨人像大片。' },
-    { id:'port2', domain:'portrait', feat:['photo'], title:'日系電影感膠片人像', ratio:'3:4', origin:'text', style1:'photo', style2:'', light:'黃金時刻溫暖逆光',
-      desc:'35mm 底片顆粒、柔和青橘色調與自然情緒捕捉。',
-      prompt:'黃昏海邊電車月台上，一位年輕旅人回眸微笑，金色逆光穿透髮絲，遠方是波光粼粼的海岸線，35mm 柯達底片柔和顆粒與日系電影感色調',
-      tip:'在步驟 3 可以對話微調：「加入輕微雨滴與手持透明傘，色調更偏清冷日系藍調」。' },
-    { id:'port3', domain:'portrait', feat:['fusion','photo'], title:'賽博龐克未來感肖像', ratio:'3:4', origin:'text', style1:'photo', style2:'graffiti', light:'賽博霓虹雨夜反光',
-      desc:'紫青霓虹反光、全像投影細節與高反差未來都市肖像。',
-      prompt:'未來感賽博龐克風格人像，佩戴半透明全像發光眼鏡，雨滴落在高科技防水機能領口上，背景是模糊的青藍與洋紅霓虹燈牌倒影，超寫實電影劇照',
-      tip:'試著調整主輔風格比例，把「寫實攝影」與「街頭塗鴉」或「日系動畫」融合出獨特視覺。' },
-    { id:'port4', domain:'portrait', feat:['photo','edit'], title:'專業商務形象照', ratio:'3:4', origin:'image', style1:'photo', style2:'', light:'商業攝影柔光棚燈',
-      desc:'自然親切的專業職人氣質，適合 LinkedIn、履歷與講師簡介。',
-      prompt:'專業親切的創意總監形象肖像，身穿剪裁合身的深海藍亞麻西裝外套，自然微笑眼神自信，背景為柔焦明亮的現代建築工作室，柔和自然棚光',
-      tip:'上傳生活照並選「鎖定角色五官」，即可在不改變長相的前提下換上專業服裝與明亮辦公室背景！' },
-
-    // 6. 室內建築空間
-    { id:'space1', domain:'space', feat:['edit','photo'], title:'北歐侘寂空間改造', ratio:'16:9', origin:'image', style1:'photo', style2:'', light:'清晨柔和自然窗光',
-      desc:'上傳毛胚屋或舊房間照片，一鍵預覽高質感侘寂風裝潢改造。',
-      prompt:'北歐融合日式侘寂風格客廳空間，手工微水泥暖灰牆面、低矮亞麻米白沙發、原木不規則茶几與一盆大型琴葉榕，大片落地窗灑入溫柔斜陽',
-      tip:'上傳自家房間照片並選「以此圖為底圖修改」，輸入保留窗戶與格局位置，就能秒出裝潢提案圖！' },
-    { id:'space2', domain:'space', feat:['sketch','photo'], title:'品牌快閃店概念設計', ratio:'16:9', origin:'sketch', style1:'photo', style2:'editorial', light:'商業攝影柔光棚燈',
-      desc:'從手繪動線草圖直接渲染為逼真商業快閃空間效果圖。',
-      prompt:'當代精品香氛品牌快閃店室內設計，弧形磨砂玻璃牆搭配溫潤黃銅陳列架，中央有懸浮光環裝置與自然苔蘚石景，建築攝影級真實光影渲染',
-      tip:'點進步驟 2 的「互動塗鴉畫布」，畫出櫃檯、拱門與動線草圖，即可一鍵生成逼真空間渲染圖。' },
-    { id:'space3', domain:'space', feat:['sketch','fusion'], title:'手繪建築水彩透視圖', ratio:'16:9', origin:'sketch', style1:'watercolor', style2:'', light:'黃金時刻溫暖逆光',
-      desc:'設計師最愛的針筆線稿結合淡彩水彩建築表現圖。',
-      prompt:'山坡上的現代玻璃木構茶屋建築透視表現圖，細緻黑色針筆建築線稿搭配輕盈透明水彩暈染，周圍有松樹與遠山層巒，溫暖建築手繪風格',
-      tip:'適合將冰冷的 3D 模型截圖或手繪草圖，轉化為富有藝文氣息的提案手繪圖。' },
-    { id:'space4', domain:'space', feat:['photo'], title:'微型夢幻療癒書房', ratio:'1:1', origin:'text', style1:'photo', style2:'clay', light:'黃金時刻溫暖逆光',
-      desc:'等角視角（Isometric）剖面夢幻房間，滿滿細節看不完。',
-      prompt:'等角 45 度剖面視角的夢幻樹屋書房模型，整面拱形木書牆、掛滿暖黃串燈、窗邊臥榻上窩著一隻睡覺的黑貓，外面飄著細雪，超精細立體微縮渲染',
-      tip:'在步驟 3 可以持續下指令「在書桌上加一台復古打字機和熱可可」，測試局部加物件的精準度。' },
-
-    // 7. 資訊圖表插畫
-    { id:'info1', domain:'info', feat:['text'], title:'手繪風步驟流程圖', ratio:'16:9', origin:'text', style1:'watercolor', style2:'editorial', light:'商業攝影柔光棚燈',
-      desc:'把抽象流程變成一眼看懂的清晰視覺卡片與圖解。',
-      prompt:'清爽易懂的手繪資訊圖表設計，橫向四步驟呈現「一杯手沖咖啡的誕生」：1.磨豆 2.悶蒸 3.畫圈注水 4.品嚐，溫潤米紙底色、乾淨箭頭引導與可愛插畫圖示',
-      textMain:'手沖咖啡四步驟', textSub:'POUR OVER GUIDE',
-      tip:'資訊圖表建議步驟控制在 3～5 步以內，並在「畫面文字渲染」輸入簡潔主標題，版面最乾淨。' },
-    { id:'info2', domain:'info', feat:['text','fusion'], title:'結構拆解剖面圖鑑', ratio:'4:3', origin:'text', style1:'editorial', style2:'steampunk', light:'商業攝影柔光棚燈',
-      desc:'復古百科圖鑑感的機械、植物或物件精密結構分解圖。',
-      prompt:'復古博物學百科圖鑑風格的經典機械相機爆炸分解結構圖，精密呈現鏡頭鏡片組、齒輪快門與皮質機身，米黃羊皮紙背景搭配細緻標示線條',
-      textMain:'CLASSIC CAMERA', textSub:'ANATOMY & MECHANICS',
-      tip:'若想生成無標籤的純粹拆解藝術畫，勾選「禁止多餘文字」並清空標題欄即可。' },
-    { id:'info3', domain:'info', feat:['text'], title:'手繪食譜圖解海報', ratio:'3:4', origin:'text', style1:'watercolor', style2:'', light:'清晨柔和自然窗光',
-      desc:'像日本生活雜誌般迷人的食材手繪排列與步驟圖解。',
-      prompt:'日系生活風格手繪食譜海報，上方細緻描繪新鮮草莓、鮮奶油、鬆餅與楓糖漿等食材，下方繪製成品蓬鬆厚鬆餅切面，清新水彩插畫與舒適留白排版',
-      textMain:'BERRY PANCAKE', textSub:'週末早午餐食譜',
-      tip:'可到步驟 4 直接衍生不同口味（例如改成抹茶紅豆或提拉米蘇），建立完整食譜系列！' },
-    { id:'info4', domain:'info', feat:['text','sketch'], title:'手繪旅行手帳地圖', ratio:'4:3', origin:'text', style1:'watercolor', style2:'', light:'清晨柔和自然窗光',
-      desc:'可愛地標插畫串連的散步地圖與旅遊手帳視覺。',
-      prompt:'北投溫泉小鎮散步手繪插畫地圖，用彎曲小路串聯起木造溫泉博物館、冒著白煙的地熱谷、老樹公園與特色咖啡館，清新手帳水彩與鋼筆線條',
-      textMain:'北投慢旅地圖', textSub:'BEITOU WALKING MAP',
-      tip:'想依真實路線繪製？可在步驟 2 塗鴉畫布先畫出道路與景點相對位置，再讓 Nano Banana 轉成手繪地圖。' },
-
-    // 8. 藝術跨風格融合
-    { id:'art1', domain:'art', feat:['fusion'], title:'趙無極式當代抽象水墨', ratio:'1:1', origin:'text', style1:'ink_zao', style2:'', light:'電影級冷暖對比光影',
-      desc:'融合東方潑墨氣韻與西方油畫光感，大氣深邃的當代抽象藝術。',
-      prompt:'充滿宇宙詩意與能量流動的當代抽象水墨油畫，深邃靛藍、墨黑與焦赭色豪邁奔放交融，畫心透出熾熱金白微光，展現如山嵐雲海般的空間張力，滿版無邊框藝術畫作',
-      tip:'已預設開啟「滿版無邊框」與「禁止多餘文字」，最適合直接輸出純粹藝術畫作或延伸為文創掛畫。' },
-    { id:'art2', domain:'art', feat:['fusion'], title:'立體派 × 普普藝術撞擊', ratio:'1:1', origin:'text', style1:'cubism', style2:'popart', ratioMix:60, light:'',
-      desc:'多重視角幾何切面結合大膽普普網點與高飽和撞色。',
-      prompt:'一位在爵士酒吧演奏薩克斯風的樂手，音符化作彩色幾何碎片在空中流轉，結合立體派多視角解構構圖與普普藝術鮮明撞色與網點質感',
-      tip:'試著拖動步驟 2 的「雙風格融合比例滑桿」，即時感受 70/30 與 40/60 帶來的不同畫風張力！' },
-    { id:'art3', domain:'art', feat:['fusion'], title:'蒸汽龐克奇幻機械世界', ratio:'16:9', origin:'text', style1:'steampunk', style2:'surreal', ratioMix:70, light:'黃金時刻溫暖逆光',
-      desc:'維多利亞黃銅齒輪、飛空艇與超現實雲端城市的宏偉想像。',
-      prompt:'懸浮於金色雲海之上的蒸汽龐克鐘樓空中車站，巨大的黃銅齒輪與彩繪玻璃穹頂閃耀光芒，一艘裝滿發光氣囊的復古飛船正緩緩靠岸',
-      tip:'搭配 16:9 寬螢幕比例最能展現宏大世界觀，適合做桌布、音樂 MV 視覺或故事概念圖。' },
-    { id:'art4', domain:'art', feat:['fusion'], title:'馬賽克彩繪玻璃光影', ratio:'1:1', origin:'text', style1:'mosaic', style2:'fauvism', ratioMix:65, light:'黃金時刻溫暖逆光',
-      desc:'寶石般璀璨的鑲嵌瓷磚與彩繪玻璃透光，結合野獸派奔放色彩。',
-      prompt:'陽光穿透哥德式花窗般的馬賽克彩繪玻璃，描繪一隻展翅飛翔的鳳凰穿梭於翡翠色森林與鈷藍星河之間，每塊玻璃與金線鑲邊都折射出華麗光暈',
-      tip:'點選步驟 3 精修輸入「將整體色調改為冷冽極光藍紫配色」，即可一鍵變出另一幅截然不同的收藏畫。' }
-  ];
-
-  const QUICK_BOOSTS = [
-    '8K 超高精細材質', '淺景深柔和散景', '電影級光影層次', '微距特寫鏡頭',
-    '極簡高級留白', '暖金逆光輪廓', '手工紙紋觸感', '動態張力構圖',
-    '對稱幾何美學', '柔和莫蘭迪色系'
-  ];
-
-  const REFINE_CHIPS = [
-    { label:'🌅 換成黃昏金色逆光', text:'將整體光影改為溫暖的黃昏黃金時刻逆光，保留主體結構不變' },
-    { label:'🌧️ 改雨夜霓虹氛圍', text:'將場景時間改為細雨後的夜晚，加入濕潤地面倒影與電影感霓虹光暈' },
-    { label:'📸 背景虛化純淨棚拍', text:'保持主體完全一致，將背景替換為極簡乾淨的商業攝影柔光棚景與自然陰影' },
-    { label:'🎨 轉成當代抽象水墨', text:'保持原本構圖與主體輪廓，將整體畫風重新詮釋為趙無極風格的當代抽象水墨油畫' },
-    { label:'✨ 強化材質與細節', text:'大幅提升畫面材質紋理、微距細節與光澤層次，讓整體質感更精緻寫實' },
-    { label:'🧹 移除背景雜物', text:'保持主角與核心物體不變，徹底清除背景中多餘雜物與干擾元素，使畫面更純淨' },
-    { label:'🧥 更換時尚服飾', text:'保持角色臉部特徵與姿勢完全一致，將服裝更換為現代剪裁感機能風衣' },
-    { label:'🎞️ 加上復古底片調色', text:'為整張圖加上 35mm 復古膠片暖調色溫與細膩電影顆粒質感' }
-  ];
-
-  const DERIVATIVES = [
-    { id:'turnaround', icon:'📐', title:'角色正／側／背三視圖', desc:'保持目前作品主角外觀、服裝與配色完全一致，轉為標準三視圖設計稿。',
-      ratio:'16:9', prompt:'Based on the exact character design, face, hair, colors and outfit in the reference image, generate a clean professional character turnaround sheet showing front view, side profile view, and back view standing side by side on a neutral light gray studio background. Full-body, consistent proportions, no extra text.' },
-    { id:'stickers', icon:'😄', title:'3×3 九宮格表情貼圖', desc:'將目前作品主角延伸成 9 種生動 Q 版表情貼圖，白底好裁切。',
-      ratio:'1:1', prompt:'Using the exact character from the reference image, create a clean 3x3 grid of 9 expressive chibi sticker illustrations (happy, thumbs up, surprised, crying, angry, sleepy, heart eyes, thinking, cheering). Consistent character design, crisp white die-cut sticker borders on a pure white background, no text.' },
-    { id:'ecom_scene', icon:'🛍️', title:'切換奢華商業攝影場景', desc:'鎖定目前畫面主體，換成高質感大理石與晨光交織的精品棚拍背景。',
-      ratio:'1:1', prompt:'Keep the main subject from the reference image completely identical in shape and detail, and place it in a luxury minimalist commercial photography setting on a honed travertine stone pedestal with warm morning sunlight, soft architectural shadows, and ultra-sharp studio quality.' },
-    { id:'art_ink', icon:'🎨', title:'當代抽象水墨風格重繪', desc:'保留原本構圖精神，轉譯為東方水墨與西方油畫光感交融的藝術大作。',
-      ratio:'1:1', prompt:'Reimagine the composition and subject of the reference image as a breathtaking contemporary abstract ink and oil painting inspired by Zao Wou-Ki, with luminous layered washes, expressive brushwork, deep cosmic space, full-bleed canvas without borders or text.' },
-    { id:'poster_promo', icon:'📰', title:'延伸為社群宣傳海報', desc:'自動調整構圖留白並加上高質感現代雜誌標題排版。',
-      ratio:'3:4', prompt:'Transform the reference image into a refined modern editorial promotional poster with balanced negative space at the top and clean minimalist typography reading "NEW COLLECTION 2026" in sleek bold sans-serif lettering. Preserve the core visual identity and aesthetic.' },
-    { id:'outfit_swap', icon:'👕', title:'角色跨場景換裝展示', desc:'保留同一主角五官神韻，換上質感都會風衣走入歐洲午後街頭。',
-      ratio:'3:4', prompt:'Keep the exact same character identity, face, and hairstyle from the reference image, now dressed in a stylish tailored camel trench coat and scarf, strolling through a sunlit European autumn cafe street with warm golden bokeh. High-end cinematic photography.' }
-  ];
-
-  const RANDOM_IDEAS = [
-    '一隻戴著圓框眼鏡的柴犬建築師，在堆滿藍圖與微縮木屋模型的陽光工作室裡專注繪圖，溫暖日系插畫光影',
-    '漂浮在雲端之上的透明玻璃溫室書店，書架間長滿發光蕨類與垂墜花藤，一隻白貓坐在懸空階梯上望向夕陽',
-    '極簡未來主義陶瓷手沖咖啡壺，表面有著細緻窯變冰裂紋，擺放在深色玄武岩茶盤上，一縷熱氣迎著斜射陽光升起',
-    '台灣老街紅磚騎樓下，雨夜霓虹招牌倒映在積水石板路上，一位穿透明雨衣的旅人提著發光復古燈籠走過，電影感攝影'
-  ];
-
-  /* ================= STATE ================= */
-  const STORAGE_CFG = 'nano_banana_v3_cfg';
-  const STORAGE_GAL = 'nano_banana_v3_gallery';
-  const state = {
-    step: 1,
-    domain: 'all',
-    feature: 'all',
-    search: '',
-    selectedTheme: null,
-    origin: 'text', // text | image | sketch
-    sketchMode: 'draft',
-    refImage: null, // dataURL
-    versions: [], // { id, dataUrl, label, prompt, time, isDemo }
-    activeVerIdx: -1,
-    compareBaseIdx: 0,
-    viewMode: 'single', // single | slider | side
-    gallery: [],
-    cfg: {
-      apiKey: '',
-      imgModel: 'gemini-3.1-flash-image-preview',
-      customImgModel: '',
-      textModel: 'gemini-3-flash-preview',
-      demoFallback: true,
-      theme: 'light'
-    }
-  };
-
-  /* ================= UTILS ================= */
-  let toastTimer = null;
-  function toast(msg) {
-    const el = $('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-  }
-
-  function loadCfg() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || '{}');
-      Object.assign(state.cfg, saved);
-    } catch (e) {}
-    applyTheme(state.cfg.theme || 'light');
-    updateApiBadge();
-    try {
-      state.gallery = JSON.parse(localStorage.getItem(STORAGE_GAL) || '[]');
-      if (!Array.isArray(state.gallery)) state.gallery = [];
-    } catch (e) { state.gallery = []; }
-    renderGallery();
-  }
-
-  function saveCfg() {
-    try { localStorage.setItem(STORAGE_CFG, JSON.stringify(state.cfg)); } catch (e) {}
-    updateApiBadge();
-  }
-
-  function saveGallery() {
-    // Keep latest 12 items to avoid exceeding localStorage quota
-    state.gallery = state.gallery.slice(0, 12);
-    try {
-      localStorage.setItem(STORAGE_GAL, JSON.stringify(state.gallery));
-    } catch (e) {
-      // If quota exceeded, trim older items
-      while (state.gallery.length > 2) {
-        state.gallery.pop();
-        try { localStorage.setItem(STORAGE_GAL, JSON.stringify(state.gallery)); break; } catch (e2) {}
-      }
-    }
-    renderGallery();
-  }
-
-  function applyTheme(t) {
-    state.cfg.theme = t;
-    document.documentElement.setAttribute('data-theme', t);
-    $('themeBtn').textContent = t === 'dark' ? '☀️ 淺色' : '🌙 深色';
-  }
-
-  function activeImgModel() {
-    return state.cfg.imgModel === 'custom' && state.cfg.customImgModel.trim()
-      ? state.cfg.customImgModel.trim()
-      : state.cfg.imgModel;
-  }
-
-  function updateApiBadge() {
-    const btn = $('apiBtn');
-    if (state.cfg.apiKey.trim()) {
-      btn.className = 'pill-btn ok';
-      btn.textContent = '🟢 API 已就緒';
-      $('genHint').textContent = `目前繪圖模型：${activeImgModel()}（直接呼叫 Google Gemini 原生繪圖 API）`;
-    } else {
-      btn.className = 'pill-btn warn';
-      btn.textContent = '🔑 設定 API Key';
-      $('genHint').textContent = state.cfg.demoFallback
-        ? '目前未填 API Key：可「📋 複製指令」貼到 Gemini 使用，或直接按生成體驗「本地模擬預覽」完整流程！'
-        : '尚未設定 Gemini API Key，請先點右上角「設定 API Key」或使用「複製指令」。';
-    }
-  }
-
-  /* ================= STEP NAVIGATION ================= */
-  function gotoStep(n) {
-    state.step = n;
-    document.querySelectorAll('.panel').forEach((p, idx) => p.classList.toggle('active', idx + 1 === n));
-    document.querySelectorAll('.step-btn').forEach(btn => {
-      const s = +btn.dataset.step;
-      btn.classList.toggle('active', s === n);
-      btn.classList.toggle('done', s < n || (s === 3 && state.versions.length > 0 && n === 4));
-    });
-    if (n === 2) updateCompiledPrompt();
-    if (n === 3) renderStage();
-    if (n === 4) renderStep4();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  document.querySelectorAll('.step-btn').forEach(b => b.addEventListener('click', () => gotoStep(+b.dataset.step)));
-  document.addEventListener('click', e => {
-    const g = e.target.closest('[data-goto]');
-    if (g) gotoStep(+g.dataset.goto);
-  });
-
-  /* ================= STEP 1: DOMAINS & THEMES ================= */
-  function renderStep1Chips() {
-    $('featureChips').innerHTML = FEATURES.map(f =>
-      `<button type="button" class="chip feat ${state.feature === f.id ? 'active' : ''}" data-feat="${f.id}">${f.name}</button>`
-    ).join('');
-    $('domainChips').innerHTML = DOMAINS.map(d =>
-      `<button type="button" class="chip ${state.domain === d.id ? 'active' : ''}" data-dom="${d.id}">${d.name}</button>`
-    ).join('');
-  }
-
-  function renderThemes() {
-    const q = state.search.trim().toLowerCase();
-    const list = THEMES.filter(t => {
-      if (state.domain !== 'all' && t.domain !== state.domain) return false;
-      if (state.feature !== 'all' && !t.feat.includes(state.feature)) return false;
-      if (q) {
-        const hay = `${t.title} ${t.desc} ${t.prompt} ${t.tip}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (!list.length) {
-      $('themeGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">🔎</div><strong>找不到符合條件的主題</strong><p>試試清除搜尋關鍵字或切換回「全部領域」。</p></div>`;
-      return;
-    }
-
-    const domMap = Object.fromEntries(DOMAINS.map(d => [d.id, d.name]));
-    const featMap = Object.fromEntries(FEATURES.map(f => [f.id, f.name]));
-
-    $('themeGrid').innerHTML = list.map(t => `
-      <article class="theme-card ${state.selectedTheme && state.selectedTheme.id === t.id ? 'selected' : ''}" data-tid="${t.id}">
-        <div class="tc-top">
-          <span class="tc-cat">${esc(domMap[t.domain])}</span>
-          <span class="tc-ratio">${esc(t.ratio)}</span>
-        </div>
-        <h3>${esc(t.title)}</h3>
-        <p>${esc(t.desc)}</p>
-        <div class="tc-tags">${t.feat.map(f => `<span class="tc-tag">${esc(featMap[f])}</span>`).join('')}</div>
-      </article>
-    `).join('');
-  }
-
-  $('featureChips').addEventListener('click', e => {
-    const b = e.target.closest('[data-feat]');
-    if (!b) return;
-    state.feature = b.dataset.feat;
-    renderStep1Chips(); renderThemes();
-  });
-  $('domainChips').addEventListener('click', e => {
-    const b = e.target.closest('[data-dom]');
-    if (!b) return;
-    state.domain = b.dataset.dom;
-    renderStep1Chips(); renderThemes();
-  });
-  $('themeSearch').addEventListener('input', e => {
-    state.search = e.target.value;
-    renderThemes();
-  });
-  $('themeGrid').addEventListener('click', e => {
-    const card = e.target.closest('[data-tid]');
-    if (!card) return;
-    const t = THEMES.find(x => x.id === card.dataset.tid);
-    if (!t) return;
-    state.selectedTheme = t;
-    renderThemes();
-    $('selectedTip').style.display = 'flex';
-    $('tipTitle').textContent = `💡 已選「${t.title}」— Nano Banana 創作撇步`;
-    $('tipDesc').textContent = t.tip;
-    $('selectedTip').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-
-  function applySelectedTheme() {
-    const t = state.selectedTheme;
-    if (!t) return;
-    $('activeThemeLabel').textContent = `已套用主題：【${t.title}】｜${t.tip}`;
-    $('mainPrompt').value = t.prompt;
-    $('style1').value = t.style1 || '';
-    $('style2').value = t.style2 || '';
-    $('styleRatio').value = t.ratioMix || 70;
-    updateFusionUI();
-    $('aspectRatio').value = t.ratio || '1:1';
-    $('lighting').value = t.light || '';
-    $('textMain').value = t.textMain || '';
-    $('textSub').value = t.textSub || '';
-    $('boxTypography').open = Boolean(t.textMain);
-    $('charLock').value = t.charLock || '';
-    $('charLayout').value = t.charLayout || 'single';
-    $('boxCharacter').open = Boolean(t.charLock || (t.charLayout && t.charLayout !== 'single'));
-    setOrigin(t.origin || 'text');
-    updateCompiledPrompt();
-    gotoStep(2);
-    toast(`✨ 已帶入「${t.title}」最佳配置`);
-  }
-  $('applyThemeBtn').addEventListener('click', applySelectedTheme);
-  $('skipToStep2').addEventListener('click', () => {
-    state.selectedTheme = null;
-    $('activeThemeLabel').textContent = '目前模式：自由創作（可隨時點左上回步驟 1 挑主題）';
-    gotoStep(2);
-  });
-
-  /* ================= STEP 2: STUDIO CONTROLS ================= */
-  function initStep2Options() {
-    const opts = STYLES.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
-    $('style1').innerHTML = opts;
-    $('style2').innerHTML = `<option value="">（不融合第二風格）</option>` + STYLES.slice(1).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
-    $('quickBoostChips').innerHTML = QUICK_BOOSTS.map(b => `<button type="button" class="chip" data-boost="${esc(b)}">+ ${esc(b)}</button>`).join('');
-    $('refineChips').innerHTML = REFINE_CHIPS.map((c, i) => `<button type="button" class="chip" data-refchip="${i}">${esc(c.label)}</button>`).join('');
-  }
-
-  function setOrigin(mode) {
-    state.origin = mode;
-    document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.origin === mode));
-    $('origin-image').style.display = mode === 'image' ? 'block' : 'none';
-    $('origin-sketch').style.display = mode === 'sketch' ? 'block' : 'none';
-    updateCompiledPrompt();
-  }
-  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => setOrigin(b.dataset.origin)));
-
-  function updateFusionUI() {
-    const has2 = Boolean($('style1').value && $('style2').value && $('style1').value !== $('style2').value);
-    $('fusionRatioWrap').style.display = has2 ? 'block' : 'none';
-    const r = +$('styleRatio').value;
-    $('s1Label').textContent = `主風格 ${r}%`;
-    $('s2Label').textContent = `輔風格 ${100 - r}%`;
-    updateCompiledPrompt();
-  }
-
-  ['style1','style2','styleRatio','mainPrompt','textMain','textSub','textStyle','textPos','charLock','charLayout','aspectRatio','lighting','fullBleed','noExtraText','refRole'].forEach(id => {
-    $(id).addEventListener('input', () => {
-      if (id === 'style1' || id === 'style2' || id === 'styleRatio') updateFusionUI();
-      else updateCompiledPrompt();
-    });
-    $(id).addEventListener('change', () => {
-      if (id === 'style1' || id === 'style2' || id === 'styleRatio') updateFusionUI();
-      else updateCompiledPrompt();
-    });
-  });
-
-  $('quickBoostChips').addEventListener('click', e => {
-    const b = e.target.closest('[data-boost]');
-    if (!b) return;
-    const cur = $('mainPrompt').value.trim();
-    const tag = b.dataset.boost;
-    $('mainPrompt').value = cur ? `${cur}，${tag}` : tag;
-    updateCompiledPrompt();
-    toast(`已加入「${tag}」`);
-  });
-
-  $('randomIdeaBtn').addEventListener('click', () => {
-    const pick = RANDOM_IDEAS[Math.floor(Math.random() * RANDOM_IDEAS.length)];
-    $('mainPrompt').value = pick;
-    updateCompiledPrompt();
-    toast('🎲 已填入隨機靈感');
-  });
-
-  /* Reference Image Upload */
-  const dz = $('refDropzone'), fi = $('refFileInput');
-  dz.addEventListener('click', e => { if (!e.target.closest('button')) fi.click(); });
-  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
-  dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
-  dz.addEventListener('drop', e => {
-    e.preventDefault(); dz.classList.remove('drag');
-    if (e.dataTransfer.files[0]) loadRefFile(e.dataTransfer.files[0]);
-  });
-  fi.addEventListener('change', e => { if (e.target.files[0]) loadRefFile(e.target.files[0]); });
-
-  function loadRefFile(file) {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      state.refImage = ev.target.result;
-      $('refPreviewImg').src = state.refImage;
-      $('refPreviewWrap').style.display = 'block';
-      updateCompiledPrompt();
-      toast('🖼️ 參考圖已載入');
-    };
-    reader.readAsDataURL(file);
-  }
-  $('clearRefBtn').addEventListener('click', () => {
-    state.refImage = null; fi.value = '';
-    $('refPreviewWrap').style.display = 'none';
-    updateCompiledPrompt();
-  });
-  $('sendRefToSketch').addEventListener('click', () => {
-    if (!state.refImage) return;
-    drawBgOnCanvas(state.refImage);
-    setOrigin('sketch');
-    selectSketchMode('redcircle');
-    toast('🖍️ 已載入至塗鴉畫布並切換為紅筆圈選模式');
-  });
-
-  /* ================= INTERACTIVE SKETCH CANVAS ================= */
-  const canvas = $('sketchCanvas');
-  const ctx = canvas.getContext('2d');
-  let drawing = false, brushColor = '#111827', brushSize = 5, sketchHistory = [], hasDrawn = false;
-
-  function clearCanvasWhite() {
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    sketchHistory = [canvas.toDataURL('image/png')];
-    hasDrawn = false;
-  }
-  clearCanvasWhite();
-
-  function drawBgOnCanvas(dataUrl) {
-    const img = new Image();
-    img.onload = () => {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
-      const w = img.width * scale, h = img.height * scale;
-      ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-      sketchHistory.push(canvas.toDataURL('image/png'));
-      hasDrawn = true;
-    };
-    img.src = dataUrl;
-  }
-
-  function getCanvasPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const pt = e.touches ? e.touches[0] : e;
-    return {
-      x: (pt.clientX - rect.left) * (canvas.width / rect.width),
-      y: (pt.clientY - rect.top) * (canvas.height / rect.height)
-    };
-  }
-  function startDraw(e) {
-    e.preventDefault();
-    drawing = true;
-    hasDrawn = true;
-    const p = getCanvasPos(e);
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = brushColor;
-    ctx.lineWidth = brushSize;
-  }
-  function moveDraw(e) {
-    if (!drawing) return;
-    e.preventDefault();
-    const p = getCanvasPos(e);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-  }
-  function endDraw() {
-    if (!drawing) return;
-    drawing = false;
-    sketchHistory.push(canvas.toDataURL('image/png'));
-    if (sketchHistory.length > 20) sketchHistory.shift();
-  }
-  canvas.addEventListener('mousedown', startDraw);
-  canvas.addEventListener('mousemove', moveDraw);
-  window.addEventListener('mouseup', endDraw);
-  canvas.addEventListener('touchstart', startDraw, { passive: false });
-  canvas.addEventListener('touchmove', moveDraw, { passive: false });
-  canvas.addEventListener('touchend', endDraw);
-
-  document.querySelectorAll('.color-dot').forEach(dot => {
-    dot.addEventListener('click', () => {
-      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-      dot.classList.add('active');
-      brushColor = dot.dataset.color;
-    });
-  });
-  $('brushSize').addEventListener('input', e => { brushSize = +e.target.value; });
-  $('undoSketch').addEventListener('click', () => {
-    if (sketchHistory.length <= 1) return;
-    sketchHistory.pop();
-    const img = new Image();
-    img.onload = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
-    img.src = sketchHistory[sketchHistory.length - 1];
-  });
-  $('clearSketch').addEventListener('click', () => { clearCanvasWhite(); toast('已清空畫布'); });
-  $('loadBgToCanvas').addEventListener('click', () => $('canvasBgInput').click());
-  $('canvasBgInput').addEventListener('change', e => {
-    if (!e.target.files[0]) return;
-    const r = new FileReader();
-    r.onload = ev => { drawBgOnCanvas(ev.target.result); toast('底圖已載入畫布，可用紅筆圈選區域'); };
-    r.readAsDataURL(e.target.files[0]);
-  });
-
-  function selectSketchMode(m) {
-    state.sketchMode = m;
-    document.querySelectorAll('#sketchModeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.skmode === m));
-    if (m === 'redcircle') {
-      const redDot = document.querySelector('.color-dot[data-color="#ef4444"]');
-      if (redDot) redDot.click();
-    }
-    updateCompiledPrompt();
-  }
-  $('sketchModeChips').addEventListener('click', e => {
-    const c = e.target.closest('[data-skmode]');
-    if (c) selectSketchMode(c.dataset.skmode);
-  });
-
-  /* ================= PROMPT COMPILER ================= */
-  function buildCompiledPrompt() {
-    const parts = [];
-    const raw = $('mainPrompt').value.trim();
-
-    // Origin directive
-    if (state.origin === 'image' && state.refImage) {
-      const roleMap = {
-        edit: 'Use the provided reference image as the base and edit it according to the instructions while keeping unmentioned elements coherent.',
-        character: 'Strictly maintain the exact facial features, hairstyle, proportions, and visual identity of the character in the reference image.',
-        style: 'Adopt the color palette, texture, lighting mood, and artistic brushwork from the reference image for a brand new scene.',
-        product: 'Keep the product from the reference image 100% intact (shape, label, colors, proportions) and place it seamlessly into the new scene.'
-      };
-      parts.push(roleMap[$('refRole').value]);
-    } else if (state.origin === 'sketch') {
-      const skMap = {
-        draft: 'Transform the attached hand-drawn sketch into a polished, high-detail finished artwork following the exact composition and shapes.',
-        '3d': 'Convert the attached 2D doodle/sketch into a rich tactile 3D rendered object/scene with soft global illumination and physical materials.',
-        product: 'Render the attached industrial design sketch into a photorealistic physical product prototype with accurate surface reflections.',
-        redcircle: 'In the attached image, modify ONLY the region circled/highlighted in red according to the prompt, seamlessly blending edges and completely removing the red markup lines.'
-      };
-      parts.push(skMap[state.sketchMode]);
-    }
-
-    if (raw) parts.push(`Subject & Scene: ${raw}`);
-
-    // Character lock & layout
-    const charLock = $('charLock').value.trim();
-    if (charLock) parts.push(`Consistent Character Identity: ${charLock}`);
-    const layout = $('charLayout').value;
-    if (layout === 'turnaround') parts.push('Format: Professional character design turnaround sheet showing full-body Front View, Side Profile View, and Back View side-by-side on a clean neutral studio background.');
-    else if (layout === 'stickers9') parts.push('Format: Clean 3x3 grid of 9 distinct expressive chibi character stickers with crisp white die-cut edges on a pure white background.');
-    else if (layout === 'outfit') parts.push('Format: Character outfit showcase presenting the same character side-by-side in distinct coordinated outfits with consistent facial identity.');
-
-    // Dual Style Fusion
-    const s1 = STYLES.find(s => s.id === $('style1').value);
-    const s2 = STYLES.find(s => s.id === $('style2').value);
-    const ratio = +$('styleRatio').value;
-    if (s1 && s1.en && s2 && s2.en && s1.id !== s2.id) {
-      parts.push(`Dual Art Style Fusion: Blend ${ratio}% of [${s1.en}] with ${100 - ratio}% of [${s2.en}].`);
-    } else if (s1 && s1.en) {
-      parts.push(`Art Style: ${s1.en}.`);
-    }
-
-    // Lighting
-    const light = $('lighting').value;
-    if (light) parts.push(`Lighting & Atmosphere: ${light}.`);
-
-    // Typography
-    const tMain = $('textMain').value.trim();
-    const tSub = $('textSub').value.trim();
-    if (tMain || tSub) {
-      const tDesc = [
-        tMain ? `Main title text exactly reading "${tMain}"` : '',
-        tSub ? `Subtitle text exactly reading "${tSub}"` : ''
-      ].filter(Boolean).join(', ');
-      parts.push(`Typography Rendering: Render ${tDesc}, styled in ${$('textStyle').value}, placed at ${$('textPos').value}. Ensure crisp, accurate, legible lettering.`);
-    } else if ($('noExtraText').checked) {
-      parts.push('Text Constraint: Strictly NO text, NO watermarks, NO labels, NO letters anywhere in the image.');
-    }
-
-    // Aspect ratio & Full bleed
-    parts.push(`Aspect Ratio: ${$('aspectRatio').value}.`);
-    if ($('fullBleed').checked) {
-      parts.push('Framing: Full-bleed edge-to-edge composition with NO white borders, NO margins, and NO picture frames.');
-    }
-
-    return parts.join('\n');
-  }
-
-  function updateCompiledPrompt() {
-    $('compiledPrompt').textContent = buildCompiledPrompt();
-  }
-
-  /* ================= GEMINI API CALLS ================= */
-  function dataUrlToInline(dataUrl) {
-    const m = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
-    if (!m) return null;
-    return { inline_data: { mime_type: m[1], data: m[2] } };
-  }
-
-  async function enhancePromptWithAI() {
-    const raw = $('mainPrompt').value.trim();
-    if (!raw) { toast('請先輸入一點基本想法再擴寫！'); return; }
-    const btn = $('enhancePromptBtn');
-    btn.disabled = true; btn.textContent = '✨ 正在擴寫優化...';
-
-    try {
-      if (state.cfg.apiKey.trim()) {
-        const model = state.cfg.textModel || 'gemini-3-flash-preview';
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.cfg.apiKey.trim())}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `你是精通 Nano Banana / Gemini 原生繪圖的視覺提示詞專家。請將以下使用者的簡短靈感擴寫成一段畫面具體、光影細膩、質感明確且適合生圖的繁體中文畫面描述（約 70～120 字，直接輸出描述文字本身，不要加前綴或解釋）：\n\n${raw}` }] }]
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || 'API 請求失敗');
-        const out = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('').trim();
-        if (out) {
-          $('mainPrompt').value = out;
-          updateCompiledPrompt();
-          toast('✨ AI 提示詞擴寫完成！');
-        }
-      } else {
-        // Smart offline structural enhancer
-        const extras = ['細緻呈現主體表面光澤與材質紋理', '搭配柔和層次光影與清晰焦點景深', '構圖平衡飽滿且充滿視覺故事感'];
-        const add = extras.filter(x => !raw.includes(x.slice(0, 4))).join('，');
-        $('mainPrompt').value = `${raw}，${add}。`;
-        updateCompiledPrompt();
-        toast('✨ 已套用智慧結構擴寫（填 API Key 可啟用 Gemini 深度擴寫）');
-      }
-    } catch (err) {
-      toast('擴寫失敗：' + err.message);
-    } finally {
-      btn.disabled = false; btn.textContent = '✨ AI 擴寫優化靈感';
-    }
-  }
-  $('enhancePromptBtn').addEventListener('click', enhancePromptWithAI);
-
-  // Offline artistic demo canvas renderer (when user has no API key yet & enabled demo fallback)
-  function createDemoPreviewImage(promptText, ratioStr, titleText, baseImgUrl, badgeText) {
-    return new Promise(resolve => {
-      const dims = { '1:1':[768,768], '16:9':[960,540], '9:16':[540,960], '4:3':[840,630], '3:4':[630,840] };
-      const [W, H] = dims[ratioStr] || [768, 768];
-      const c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      const g = c.getContext('2d');
-
-      const finish = () => {
-        // Artistic luminous overlay
-        const hue = Math.abs([...promptText].reduce((a, ch) => a + ch.charCodeAt(0) * 17, 0)) % 360;
-        if (!baseImgUrl) {
-          const grd = g.createLinearGradient(0, 0, W, H);
-          grd.addColorStop(0, `hsl(${hue}, 65%, 18%)`);
-          grd.addColorStop(0.5, `hsl(${(hue + 45) % 360}, 62%, 34%)`);
-          grd.addColorStop(1, `hsl(${(hue + 110) % 360}, 70%, 24%)`);
-          g.fillStyle = grd;
-          g.fillRect(0, 0, W, H);
-          // Abstract geometric / brushwork blobs
-          for (let i = 0; i < 14; i++) {
-            g.beginPath();
-            const x = ((i * 197 + hue * 3) % W);
-            const y = ((i * 251 + hue * 5) % H);
-            const r = 60 + (i * 29) % 180;
-            g.fillStyle = `hsla(${(hue + i * 28) % 360}, 80%, 62%, 0.18)`;
-            g.arc(x, y, r, 0, Math.PI * 2);
-            g.fill();
+  <script>
+    // ==========================================
+    // 1. 8 Domains & 4 Highlight Recipes Each
+    // ==========================================
+    const DOMAINS = [
+      {
+        id: 'youtube',
+        icon: '🎬',
+        name: 'YouTube 封面頁',
+        sub: '16:9 爆款點擊・避開時長區',
+        ratio: '16:9',
+        ytSafe: true,
+        recipes: [
+          {
+            title: '🔥 科技開箱高對比',
+            prompt: '驚訝專注表情的科技創作者，手持發光透明未來感裝置，深藍與電光黃高對比工作室背光，景深銳利',
+            headline: '實測太震撼！',
+            subhead: '開箱深度評測',
+            withText: true,
+            color: '#facc15',
+            tip: 'YT 安全區已開啟：請確認主體與大字避開右下角「12:34」影片時長遮擋框！'
+          },
+          {
+            title: '😱 誇張表情＋描邊大字',
+            prompt: '超廣角特寫鏡頭，人物雙手抱頭震驚表情，背後有爆炸感放射光束與戲劇性雙色邊緣光',
+            headline: '千萬別這樣做',
+            subhead: '90% 人都踩雷',
+            withText: true,
+            color: '#fb7185',
+            tip: '人物臉部建議放在左側 1/3 處，右側留給粗體高對比大字。'
+          },
+          {
+            title: '⚡ 左右 Before/After 對比',
+            prompt: '畫面中央閃電分割線，左側灰暗雜亂舊設備，右側璀璨金色頂級升級成果，強烈視覺反差',
+            headline: '前後差太多！',
+            subhead: '零成本大改造',
+            withText: true,
+            color: '#38bdf8',
+            tip: '左右對比構圖請把核心變化物件放在中央偏上位置，手機版 4:3 裁切也能完整看見。'
+          },
+          {
+            title: '🎞️ 純畫面無文字電影感',
+            prompt: '電影級故事感寬銀幕畫面，孤獨旅人站在雲海懸崖邊望向巨大發光遺跡，強烈敘事張力，無任何文字',
+            headline: '',
+            subhead: '',
+            withText: false,
+            color: '#f59e0b',
+            tip: '純畫面無文字模式：依靠光影與主角動作說故事，適合 Vlog 與紀錄片頻道。'
           }
+        ]
+      },
+      {
+        id: 'ecommerce',
+        icon: '🛍️',
+        name: '電商去背與海報',
+        sub: '1:1 透明白底・促銷主圖',
+        ratio: '1:1',
+        ytSafe: false,
+        recipes: [
+          {
+            title: '✂️ 精準去背透明商品',
+            prompt: '精品磨砂質感無線耳機充電盒，微距商業攝影棚打光，邊緣銳利無雜訊，原生透明去背',
+            headline: '新品首發',
+            subhead: '旗艦降噪版',
+            withText: false,
+            transparent: true,
+            color: '#38bdf8',
+            tip: '已自動開啟「原生透明去背」，可直接下載 RGBA PNG 上架蝦皮 / 官網。'
+          },
+          {
+            title: '🏔️ 戶外自然場景合成',
+            prompt: '保溫隨行杯置於晨霧森林岩石上，陽光穿透樹葉灑下光斑，水珠凝結寫實倒影',
+            headline: '極地保冷 24H',
+            subhead: '戶外露營首選',
+            withText: true,
+            color: '#34d399',
+            tip: '可直接在畫布拖曳商品位置，Nano Banana 3 會自動匹配岩石接觸陰影。'
+          },
+          {
+            title: '🏷️ 限時促銷折扣海報',
+            prompt: '3D 漂浮幾何展台，禮盒與金幣光效環繞，高級暖金與深紅節慶質感背景',
+            headline: '限時買一送一',
+            subhead: '全館免運倒數',
+            withText: true,
+            color: '#facc15',
+            tip: '可點擊「下載可編輯文字 SVG」，後續在 Illustrator 或 Figma 隨時修改折扣數字。'
+          },
+          {
+            title: '🧴 美妝保養水波光影',
+            prompt: '琥珀色玻璃精華液滴管瓶，清澈水波紋與金色光線折射，極簡高級純淨美學',
+            headline: '7天透亮有感',
+            subhead: '高濃度修護精華',
+            withText: true,
+            color: '#fbbf24',
+            tip: '建議開啟「4K 超清印刷畫質」，保留玻璃瓶身與水滴的細膩高光。'
+          }
+        ]
+      },
+      {
+        id: 'character',
+        icon: '🎭',
+        name: '角色三視圖與貼圖',
+        sub: 'IP 一致性・正面側面背面',
+        ratio: '16:9',
+        ytSafe: false,
+        recipes: [
+          {
+            title: '📐 標準角色三視圖設定',
+            prompt: '同一位原創動漫角色設定表（正面、側面、背面全身三視圖），穿戴黃藍配色機能外套與護目鏡，乾淨淺灰背景',
+            headline: 'CHARACTER SHEET',
+            subhead: 'FRONT / SIDE / BACK',
+            withText: true,
+            color: '#38bdf8',
+            tip: '生成後可將此圖存入左側「參考圖槽」，讓該角色在所有後續場景保持相同服裝與五官！'
+          },
+          {
+            title: '😊 LINE 透明去背表情貼圖',
+            prompt: 'Q版二頭身可愛柴犬吉祥物，雙手比讚開心大笑，粗線條日系貼圖風格，原生透明去背',
+            headline: '太棒了吧！',
+            subhead: '',
+            withText: true,
+            transparent: true,
+            color: '#facc15',
+            tip: '已開啟「原生透明去背」，下載透明 PNG 即可直接製作 LINE 貼圖或社群貼紙。'
+          },
+          {
+            title: '🦸 3D 盲盒公仔渲染',
+            prompt: 'Pop Mart 風格 3D 潮玩盲盒公仔，身穿太空香蕉裝的小精靈，柔和棚拍柔光箱與磨砂 PVC 質感',
+            headline: 'SPACE BANANA',
+            subhead: 'LIMITED EDITION',
+            withText: false,
+            color: '#a78bfa',
+            tip: '搭配品牌色票選擇器，一鍵測試不同公仔配色方案。'
+          },
+          {
+            title: '⚔️ 跨場景動作一致性',
+            prompt: '參考圖角色在雨夜霓虹屋頂上擺出戰鬥準備姿勢，披風隨風飄揚，電影感動態模糊',
+            headline: '',
+            subhead: '',
+            withText: false,
+            color: '#f472b6',
+            tip: '請在左側「參考圖槽」上傳角色設定圖，即可鎖定跨場景外貌一致性。'
+          }
+        ]
+      },
+      {
+        id: 'social',
+        icon: '📱',
+        name: '社群短影音與圖文',
+        sub: '9:16 Reels / Shorts / IG',
+        ratio: '9:16',
+        ytSafe: false,
+        recipes: [
+          {
+            title: '📲 Shorts / Reels 吸睛封面',
+            prompt: '直式 9:16 構圖，咖啡師拉花特寫鏡頭，蒸氣與暖陽逆光，頂部與底部預留安全留白',
+            headline: '3招學會拉花',
+            subhead: '新手零失敗秘訣',
+            withText: true,
+            color: '#facc15',
+            tip: '9:16 直式封面請將標題放在畫面中央偏上，避免被手機介面上下按鈕遮住。'
+          },
+          {
+            title: '🎠 IG 知識懶人包首圖',
+            prompt: '極簡現代玻璃擬態卡片背景，柔和漸層與幾何立體圖示，乾淨高質感排版空間',
+            headline: 'AI 效率翻倍術',
+            subhead: '建議收藏慢慢看 ➔',
+            withText: true,
+            color: '#38bdf8',
+            tip: '智慧拆圖層會將背景卡片與文字分離，方便製作系列貼文。'
+          },
+          {
+            title: '🍜 美食探店誘人特寫',
+            prompt: '俯拍視角熱騰騰日式拉麵，溏心蛋與叉燒油亮光澤，木質餐桌暖色調氛圍',
+            headline: '台北必吃排隊名店',
+            subhead: '濃郁豚骨湯頭實測',
+            withText: true,
+            color: '#fb923c',
+            tip: '使用「塗抹局部修改」可隨時替換碗裡的配料或調整背景桌面材質。'
+          },
+          {
+            title: '🌅 療癒語錄純景桌布',
+            prompt: '日落時分的寧靜海邊電車站，吉卜力風格柔和雲彩與微風，無文字純淨插畫',
+            headline: '',
+            subhead: '',
+            withText: false,
+            color: '#f472b6',
+            tip: '已切換為純畫面無文字模式，適合直接作為手機桌布或背景素材。'
+          }
+        ]
+      },
+      {
+        id: 'brand',
+        icon: '🏷️',
+        name: '品牌 Logo 與包裝',
+        sub: 'HEX 精準鎖色・向量 SVG',
+        ratio: '1:1',
+        ytSafe: false,
+        recipes: [
+          {
+            title: '✒️ 現代極簡幾何 Logo',
+            prompt: '極簡扁平化幾何品牌標誌，融合香蕉與圖層堆疊意象，線條俐落平衡，原生透明去背',
+            headline: 'BANANA LAB',
+            subhead: 'CREATIVE STUDIO',
+            withText: true,
+            transparent: true,
+            color: '#facc15',
+            tip: '匯出時請點選「下載可編輯文字 SVG」，即可獲得無損縮放向量檔！'
+          },
+          {
+            title: '☕ 咖啡豆包裝袋樣機',
+            prompt: '霧面立式咖啡豆包裝袋 3D 樣機，置於原木吧台與手沖壺旁，自然晨光陰影',
+            headline: 'MORNING ROAST',
+            subhead: 'SINGLE ORIGIN 250G',
+            withText: true,
+            color: '#d97706',
+            tip: '更改左側「鎖定品牌主色」HEX 色碼，即可一鍵預覽不同風味包裝配色。'
+          },
+          {
+            title: '🪪 質感燙金名片設計',
+            prompt: '深墨綠特種紙名片斜角特寫，精緻金色燙金線條與極簡排版，高級商務質感',
+            headline: '李香恩 設計總監',
+            subhead: 'VISUAL & AI ARCHITECT',
+            withText: true,
+            color: '#fbbf24',
+            tip: '支援即時編輯中文與英文雙語標題文字層。'
+          },
+          {
+            title: '🏪 門市招牌 3D 模擬',
+            prompt: '文青風格街角咖啡館木質外觀，懸掛圓形發光燈箱招牌，黃昏溫暖街景',
+            headline: '日和珈琲',
+            subhead: 'OPEN 08:00 - 20:00',
+            withText: true,
+            color: '#34d399',
+            tip: '開啟「聯網實景查證」可讓街景建築材質更加貼近真實台灣街區風格。'
+          }
+        ]
+      },
+      {
+        id: 'game',
+        icon: '🎮',
+        name: '遊戲美術與 UI 資產',
+        sub: '去背道具・場景分層',
+        ratio: '16:9',
+        ytSafe: false,
+        recipes: [
+          {
+            title: '💎 RPG 透明去背寶物圖示',
+            prompt: '奇幻 RPG 遊戲道具圖示，發光藍寶石魔導書與金邊裝飾，精緻手繪厚塗質感，原生透明去背',
+            headline: '傳說魔導書',
+            subhead: 'ATK +120',
+            withText: false,
+            transparent: true,
+            color: '#38bdf8',
+            tip: '已開啟原生透明去背，下載 PNG 可直接匯入 Unity、Godot 或 Roblox Studio！'
+          },
+          {
+            title: '🏰 2D 橫向卷軸分層場景',
+            prompt: '奇幻天空遺跡橫向遊戲背景，遠景浮空島嶼、中景古老石橋、前景發光水晶草叢',
+            headline: 'SKY RUINS',
+            subhead: 'STAGE 01',
+            withText: false,
+            color: '#34d399',
+            tip: '智慧拆圖層會自動將遠景、主體與特效分離，方便製作視差滾動（Parallax）。'
+          },
+          {
+            title: '🕹️ 科幻遊戲啟動主視覺',
+            prompt: '賽博龐克機甲駕駛員背影望向巨型全息星圖，霓虹青與琥珀橙強烈光影對比',
+            headline: 'STARBOUND 2026',
+            subhead: 'PRESS START',
+            withText: true,
+            color: '#22d3ee',
+            tip: '定稿時可開啟「4K 超清畫質」作為 Steam 或網頁遊戲封面橫幅。'
+          },
+          {
+            title: '👾 復古像素風角色精靈',
+            prompt: '16-bit 精緻像素藝術（Pixel Art），披著紅斗篷的小騎士持光劍，純淨無雜點邊緣',
+            headline: '',
+            subhead: '',
+            withText: false,
+            transparent: true,
+            color: '#f87171',
+            tip: '已啟用透明背景模式，方便直接裁切為遊戲精靈圖（Sprite）。'
+          }
+        ]
+      },
+      {
+        id: 'translate',
+        icon: '🌐',
+        name: '多語系海報翻譯',
+        sub: '保留原版面・無縫換字',
+        ratio: '16:9',
+        ytSafe: false,
+        recipes: [
+          {
+            title: '🇹🇼 英文海報轉繁體中文',
+            prompt: '保留原圖所有插畫、光影與字體排版風格，將畫面內所有英文標題無縫替換為流暢繁體中文',
+            headline: '全球創新設計峰會',
+            subhead: '2026 台北國際展覽館',
+            withText: true,
+            color: '#facc15',
+            tip: '上傳原始海報至「參考圖槽 1」，輸入目標語言文字即可無縫重繪版面。'
+          },
+          {
+            title: '🇯🇵 商品包裝日文化在地化',
+            prompt: '保留原包裝瓶身與背景設計，將產品標籤文字改為精緻日文排版，維持自然曲面貼合與光澤',
+            headline: '極上宇治抹茶拿鐵',
+            subhead: '京都老舗茶舗監修',
+            withText: true,
+            color: '#34d399',
+            tip: 'Nano Banana 3 會自動模擬標籤在圓柱包裝上的 3D 曲面透視。'
+          },
+          {
+            title: '🇺🇸 中文漫畫/教學圖轉英文',
+            prompt: '保留原漫畫分鏡與角色表情，將對話框與音效字體自然替換為道地英文漫畫字體',
+            headline: 'LEVEL UP COMPLETE!',
+            subhead: 'NEW SKILL UNLOCKED',
+            withText: true,
+            color: '#38bdf8',
+            tip: '也可下載「可編輯文字 SVG」直接在向量軟體中微調多語系字級。'
+          },
+          {
+            title: '📋 菜單/價目表雙語排版',
+            prompt: '高級手沖咖啡館木質菜單海報，清晰中英雙語品項與價格排版，溫暖燈光質感',
+            headline: '精品手沖系列',
+            subhead: 'HAND DRIP COFFEE',
+            withText: true,
+            color: '#fbbf24',
+            tip: '可隨時在右側畫布拖曳文字層位置，對齊海報留白區域。'
+          }
+        ]
+      },
+      {
+        id: 'infographic',
+        icon: '📊',
+        name: '資訊圖解與教學卡',
+        sub: '4:3 簡報圖解・聯網查證',
+        ratio: '4:3',
+        ytSafe: false,
+        recipes: [
+          {
+            title: '🧠 三步驟流程圖解卡',
+            prompt: '現代扁平化商業簡報圖解，三個發光立體步驟節點以流線箭頭連接，乾淨深藍科技背景',
+            headline: 'AI 繪圖三步驟工作流',
+            subhead: '選主題 ➔ 填特色 ➔ 局改匯出',
+            withText: true,
+            color: '#38bdf8',
+            tip: '4:3 比例最適合直接貼入 PowerPoint、Google 簡報或 Notion 筆記。'
+          },
+          {
+            title: '🌍 實景地理/歷史資訊圖',
+            prompt: '等距視角（Isometric）3D 微縮建築剖面圖解，結構清晰標示，柔和博物館展示燈光',
+            headline: '經典建築結構解析',
+            subhead: '3D 剖面視覺化圖解',
+            withText: true,
+            color: '#facc15',
+            tip: '建議開啟「🔍 聯網實景查證」，讓真實地標建築結構更精準。'
+          },
+          {
+            title: '🥗 營養健康飲食比例圖',
+            prompt: '清新明亮俯拍餐盤圖解，均衡蛋白質、蔬果與全穀物分區擺盤，陽光自然質感',
+            headline: '211 黃金健康餐盤',
+            subhead: '蔬菜2：蛋白質1：澱粉1',
+            withText: true,
+            color: '#34d399',
+            tip: '使用「塗抹局部修改」可隨時替換餐盤中的食材項目。'
+          },
+          {
+            title: '📚 語言發音/教學圖卡',
+            prompt: '溫暖童趣插畫風教學字卡，生動可愛角色示範動作情境，高辨識度清晰構圖',
+            headline: '每日一句情境學習',
+            subhead: '看圖秒懂道地用法',
+            withText: true,
+            color: '#fb923c',
+            tip: '支援匯出透明 PNG 或完整 4:3 教學圖卡，方便嵌入 Google Sites 課程網頁。'
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. Application State
+    // ==========================================
+    const state = {
+      step: 1,
+      domainId: 'youtube',
+      recipeIdx: 0,
+      aspectRatio: '16:9',
+      withText: true,
+      ytSafe: true,
+      tool: 'move', // 'move' | 'mask'
+      selectedLayer: 'subject',
+      refExpanded: false,
+      refs: [], // { dataUrl, mimeType, role }
+      layers: {
+        bg:      { id: 'bg',      name: '🖼️ 背景層', visible: true, x: 0, y: 0 },
+        fx:      { id: 'fx',      name: '✨ 特效層', visible: true, x: 0, y: 0 },
+        subject: { id: 'subject', name: '🧍 主體層', visible: true, x: 0, y: 0 },
+        text:    { id: 'text',    name: '🔤 文字層', visible: true, x: 0, y: 0 }
+      },
+      generatedImg: null, // HTMLImageElement when API returns an image
+      isDragging: false,
+      dragStart: { x: 0, y: 0 },
+      layerStart: { x: 0, y: 0 },
+      isPaintingMask: false,
+      hasMaskStrokes: false
+    };
+
+    const REF_ROLES = ['角色外觀', '商品主體', '品牌風格', '排版參考', '場景光影', '服裝細節'];
+
+    // Offscreen Binary Mask Canvas (White = modify, Black = keep)
+    const maskCanvas = document.createElement('canvas');
+    maskCanvas.width = 960;
+    maskCanvas.height = 540;
+    const maskCtx = maskCanvas.getContext('2d');
+    clearMask(false);
+
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // ==========================================
+    // 3. Initialization & UI Rendering
+    // ==========================================
+    function init() {
+      renderDomains();
+      selectDomain('youtube', true);
+      renderRefSlots();
+      renderLayerPills();
+      loadApiKeyUI();
+      setupCanvasEvents();
+      renderCanvas();
+    }
+
+    function goStep(stepNum) {
+      state.step = stepNum;
+      document.body.className = `mobile-step-${stepNum}`;
+      [1, 2, 3].forEach(n => {
+        const pill = document.getElementById(`navStep${n}`);
+        pill.classList.toggle('active', n === stepNum);
+        pill.classList.toggle('done', n < stepNum);
+      });
+      const backBtn = document.getElementById('mobileBackBtn');
+      if (window.innerWidth <= 980) {
+        backBtn.style.display = stepNum === 3 ? 'inline-flex' : 'none';
+      } else {
+        backBtn.style.display = 'none';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDomains() {
+      const grid = document.getElementById('domainGrid');
+      grid.innerHTML = DOMAINS.map(d => `
+        <button type="button" class="domain-btn ${d.id === state.domainId ? 'active' : ''}" onclick="selectDomain('${d.id}')">
+          <span class="domain-icon">${d.icon}</span>
+          <div class="domain-info">
+            <strong>${d.name}</strong>
+            <small>${d.sub}</small>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectDomain(domainId, silent = false) {
+      state.domainId = domainId;
+      state.recipeIdx = 0;
+      const domain = DOMAINS.find(d => d.id === domainId);
+      renderDomains();
+      document.getElementById('recipeSectionTitle').textContent = `✨ ${domain.name}・熱門亮點一鍵包`;
+
+      const rGrid = document.getElementById('recipeGrid');
+      rGrid.innerHTML = domain.recipes.map((r, idx) => `
+        <button type="button" class="recipe-chip ${idx === 0 ? 'active' : ''}" onclick="applyRecipe(${idx})">
+          ${r.title}
+        </button>
+      `).join('');
+
+      state.ytSafe = !!domain.ytSafe;
+      document.getElementById('ytSafeBtn').classList.toggle('active', state.ytSafe);
+      changeAspect(domain.ratio, false);
+      applyRecipe(0, silent);
+    }
+
+    function applyRecipe(idx, silent = false) {
+      state.recipeIdx = idx;
+      const domain = DOMAINS.find(d => d.id === state.domainId);
+      const r = domain.recipes[idx];
+
+      document.querySelectorAll('.recipe-chip').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+
+      document.getElementById('promptInput').value = r.prompt;
+      document.getElementById('headlineInput').value = r.headline;
+      document.getElementById('subheadInput').value = r.subhead;
+      setTextMode(r.withText, false);
+
+      if (r.color) {
+        document.getElementById('brandHexPicker').value = r.color;
+        document.getElementById('brandHexLabel').textContent = r.color.toUpperCase();
+      }
+
+      const wantTransparent = !!r.transparent;
+      document.getElementById('featTransparent').checked = wantTransparent;
+      state.layers.bg.visible = !wantTransparent;
+
+      if (r.tip) {
+        document.getElementById('contextualTip').textContent = r.tip;
+      }
+
+      state.generatedImg = null;
+      resetLayerPositions(false);
+      renderLayerPills();
+      renderCanvas();
+
+      if (!silent) {
+        setStatus(`✨ 已套用亮點配方「${r.title}」，可微調描述或直接生成`);
+      }
+    }
+
+    function changeAspect(ratio, redraw = true) {
+      state.aspectRatio = ratio;
+      document.getElementById('aspectSelect').value = ratio;
+      document.getElementById('ratioBadge').textContent = `比例 ${ratio}`;
+
+      const dims = {
+        '16:9': [960, 540],
+        '9:16': [540, 960],
+        '1:1':  [720, 720],
+        '4:3':  [840, 630]
+      }[ratio] || [960, 540];
+
+      canvas.width = dims[0];
+      canvas.height = dims[1];
+      maskCanvas.width = dims[0];
+      maskCanvas.height = dims[1];
+      clearMask(false);
+
+      if (redraw) renderCanvas();
+    }
+
+    function setTextMode(withText, redraw = true) {
+      state.withText = withText;
+      document.getElementById('modeWithText').classList.toggle('active', withText);
+      document.getElementById('modeNoText').classList.toggle('active', !withText);
+      document.getElementById('headlineFields').style.display = withText ? 'grid' : 'none';
+      state.layers.text.visible = withText;
+      renderLayerPills();
+      if (redraw) renderCanvas();
+    }
+
+    function updateBrandHex(hex) {
+      document.getElementById('brandHexLabel').textContent = hex.toUpperCase();
+      renderCanvas();
+    }
+
+    function toggleTransparentMode(isTransparent) {
+      state.layers.bg.visible = !isTransparent;
+      renderLayerPills();
+      renderCanvas();
+      setStatus(isTransparent ? '✂️ 已開啟原生透明去背（棋盤格區域為透明 Alpha 通道）' : '🖼️ 已恢復完整背景圖層');
+    }
+
+    function toggleYtSafe() {
+      state.ytSafe = !state.ytSafe;
+      document.getElementById('ytSafeBtn').classList.toggle('active', state.ytSafe);
+      renderCanvas();
+    }
+
+    function fillRandomIdea() {
+      const domain = DOMAINS.find(d => d.id === state.domainId);
+      const nextIdx = (state.recipeIdx + 1) % domain.recipes.length;
+      applyRecipe(nextIdx);
+    }
+
+    // ==========================================
+    // 4. Reference Image Slots (3 to 14 slots)
+    // ==========================================
+    let activeUploadSlot = 0;
+
+    function toggleMoreRefs() {
+      state.refExpanded = !state.refExpanded;
+      document.getElementById('moreRefsBtn').textContent = state.refExpanded ? '− 收合至 3 槽' : '+ 展開更多槽位（最多14張）';
+      renderRefSlots();
+    }
+
+    function renderRefSlots() {
+      const count = state.refExpanded ? 6 : 3;
+      const grid = document.getElementById('refSlotsGrid');
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const ref = state.refs[i];
+        const role = ref ? ref.role : REF_ROLES[i % REF_ROLES.length];
+        if (ref) {
+          html += `
+            <div class="ref-slot" onclick="triggerRefUpload(${i})">
+              <button type="button" class="ref-remove" onclick="removeRef(event, ${i})">✕</button>
+              <img src="${ref.dataUrl}" alt="參考圖 ${i + 1}" />
+              <span style="color:#7dd3fc;">${role}</span>
+            </div>
+          `;
         } else {
-          // Subtle color grade change to make Before/After clearly visible
-          g.fillStyle = `hsla(${hue}, 70%, 48%, 0.16)`;
-          g.fillRect(0, 0, W, H);
+          html += `
+            <div class="ref-slot" onclick="triggerRefUpload(${i})">
+              <span style="font-size:16px;">＋</span>
+              <span>參考圖 ${i + 1}<br><small style="font-weight:400;">(${role})</small></span>
+            </div>
+          `;
         }
+      }
+      grid.innerHTML = html;
+    }
 
-        // Badge pill
-        g.fillStyle = 'rgba(0,0,0,0.62)';
-        g.fillRect(20, 20, Math.min(W - 40, 390), 38);
-        g.fillStyle = '#fbbf24';
-        g.font = 'bold 16px sans-serif';
-        g.fillText(`🍌 本地模擬預覽（填 API Key 即生成真實圖像）`, 32, 44);
+    function triggerRefUpload(slotIdx) {
+      activeUploadSlot = slotIdx;
+      document.getElementById('refFileInput').click();
+    }
 
-        if (titleText) {
-          g.fillStyle = '#ffffff';
-          g.shadowColor = 'rgba(0,0,0,0.6)';
-          g.shadowBlur = 12;
-          g.font = '900 44px sans-serif';
-          g.textAlign = 'center';
-          g.fillText(titleText, W / 2, H * 0.25);
-          g.shadowBlur = 0;
-          g.textAlign = 'left';
+    function handleRefUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.refs[activeUploadSlot] = {
+          dataUrl: reader.result,
+          mimeType: file.type || 'image/png',
+          role: REF_ROLES[activeUploadSlot % REF_ROLES.length]
+        };
+        renderRefSlots();
+        setStatus(`📎 已載入參考圖 ${activeUploadSlot + 1}（鎖定用途：${state.refs[activeUploadSlot].role}）`);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function removeRef(e, idx) {
+      e.stopPropagation();
+      state.refs[idx] = null;
+      renderRefSlots();
+    }
+
+    // ==========================================
+    // 5. Layer Controls & Canvas Interaction
+    // ==========================================
+    function renderLayerPills() {
+      const container = document.getElementById('layerPills');
+      const keys = ['bg', 'fx', 'subject', 'text'];
+      container.innerHTML = keys.map(k => {
+        const l = state.layers[k];
+        const sel = state.selectedLayer === k ? 'selected' : '';
+        const hid = !l.visible ? 'hidden-layer' : '';
+        return `
+          <div class="layer-chip ${sel} ${hid}" onclick="selectLayer('${k}')">
+            <span class="eye-toggle" onclick="toggleLayerVis(event, '${k}')" title="顯示/隱藏圖層">${l.visible ? '👁️' : '🚫'}</span>
+            <span>${l.name}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectLayer(key) {
+      state.selectedLayer = key;
+      setCanvasTool('move');
+      renderLayerPills();
+      renderCanvas();
+    }
+
+    function toggleLayerVis(e, key) {
+      e.stopPropagation();
+      state.layers[key].visible = !state.layers[key].visible;
+      if (key === 'bg') {
+        document.getElementById('featTransparent').checked = !state.layers.bg.visible;
+      }
+      renderLayerPills();
+      renderCanvas();
+    }
+
+    function resetLayerPositions(redraw = true) {
+      Object.values(state.layers).forEach(l => {
+        l.x = 0;
+        l.y = 0;
+      });
+      if (redraw) renderCanvas();
+    }
+
+    function setCanvasTool(tool) {
+      state.tool = tool;
+      document.getElementById('toolMoveBtn').classList.toggle('active', tool === 'move');
+      document.getElementById('toolMaskBtn').classList.toggle('active', tool === 'mask');
+      document.getElementById('maskBar').classList.toggle('visible', tool === 'mask');
+      canvas.classList.toggle('mask-mode', tool === 'mask');
+    }
+
+    function clearMask(redraw = true) {
+      maskCtx.fillStyle = '#000000';
+      maskCtx.fillRect(0, 0, maskCanvas.width, maskCanvas.height);
+      state.hasMaskStrokes = false;
+      if (redraw) renderCanvas();
+    }
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function setupCanvasEvents() {
+      const startHandler = (e) => {
+        const pos = getCanvasCoords(e);
+        if (state.tool === 'mask') {
+          state.isPaintingMask = true;
+          state.hasMaskStrokes = true;
+          paintMaskDot(pos.x, pos.y);
+          renderCanvas();
+        } else {
+          state.isDragging = true;
+          state.dragStart = pos;
+          const layer = state.layers[state.selectedLayer];
+          state.layerStart = { x: layer.x, y: layer.y };
         }
-
-        // Bottom caption strip
-        g.fillStyle = 'rgba(15,23,42,0.78)';
-        g.fillRect(0, H - 108, W, 108);
-        g.fillStyle = '#fbbf24';
-        g.font = 'bold 15px sans-serif';
-        g.fillText(badgeText || `模擬版本｜比例 ${ratioStr}`, 24, H - 78);
-        g.fillStyle = '#e2e8f0';
-        g.font = '14px sans-serif';
-        const snippet = promptText.replace(/\n/g, ' ').slice(0, 74) + (promptText.length > 74 ? '...' : '');
-        g.fillText(snippet, 24, H - 48);
-        g.fillStyle = '#94a3b8';
-        g.font = '12.5px sans-serif';
-        g.fillText('可測試 Before/After 滑桿、版本切換、連續精修與步驟 4 衍生流程', 24, H - 22);
-
-        resolve(c.toDataURL('image/png'));
       };
 
-      if (baseImgUrl) {
-        const img = new Image();
-        img.onload = () => {
-          g.fillStyle = '#111';
-          g.fillRect(0, 0, W, H);
-          const sc = Math.max(W / img.width, H / img.height);
-          const dw = img.width * sc, dh = img.height * sc;
-          g.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-          finish();
-        };
-        img.onerror = finish;
-        img.src = baseImgUrl;
-      } else {
-        finish();
-      }
-    });
-  }
-
-  async function callNanoBananaImage({ prompt, inputImageDataUrl, ratio, label }) {
-    gotoStep(3);
-    $('stageLoader').classList.add('show');
-    $('loaderMsg').textContent = `Nano Banana 正在繪製「${label}」...`;
-
-    try {
-      let resultDataUrl = null;
-      let isDemo = false;
-
-      if (state.cfg.apiKey.trim()) {
-        const model = activeImgModel();
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.cfg.apiKey.trim())}`;
-        const parts = [{ text: prompt }];
-        if (inputImageDataUrl) {
-          const inl = dataUrlToInline(inputImageDataUrl);
-          if (inl) parts.push(inl);
+      const moveHandler = (e) => {
+        if (!state.isDragging && !state.isPaintingMask) return;
+        e.preventDefault();
+        const pos = getCanvasCoords(e);
+        if (state.tool === 'mask' && state.isPaintingMask) {
+          paintMaskDot(pos.x, pos.y);
+          renderCanvas();
+        } else if (state.isDragging) {
+          const layer = state.layers[state.selectedLayer];
+          layer.x = state.layerStart.x + (pos.x - state.dragStart.x);
+          layer.y = state.layerStart.y + (pos.y - state.dragStart.y);
+          renderCanvas();
         }
-        const body = {
-          contents: [{ parts }],
-          generationConfig: {
-            responseModalities: ['TEXT', 'IMAGE']
+      };
+
+      const endHandler = () => {
+        state.isDragging = false;
+        state.isPaintingMask = false;
+      };
+
+      canvas.addEventListener('mousedown', startHandler);
+      window.addEventListener('mousemove', moveHandler);
+      window.addEventListener('mouseup', endHandler);
+
+      canvas.addEventListener('touchstart', startHandler, { passive: false });
+      window.addEventListener('touchmove', moveHandler, { passive: false });
+      window.addEventListener('touchend', endHandler);
+    }
+
+    function paintMaskDot(x, y) {
+      const brushRadius = Math.max(24, Math.round(canvas.width * 0.032));
+      maskCtx.fillStyle = '#FFFFFF';
+      maskCtx.beginPath();
+      maskCtx.arc(x, y, brushRadius, 0, Math.PI * 2);
+      maskCtx.fill();
+    }
+
+    // ==========================================
+    // 6. Multi-Layer Canvas Rendering Engine
+    // ==========================================
+    function renderCanvas(options = { hideGuides: false }) {
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const brandColor = document.getElementById('featBrandColor').checked
+        ? document.getElementById('brandHexPicker').value
+        : '#facc15';
+      const domain = DOMAINS.find(d => d.id === state.domainId);
+
+      // Layer 1: Background Layer
+      if (state.layers.bg.visible) {
+        ctx.save();
+        ctx.translate(state.layers.bg.x, state.layers.bg.y);
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        if (state.domainId === 'youtube') {
+          bgGrad.addColorStop(0, '#090d1f');
+          bgGrad.addColorStop(0.55, '#172554');
+          bgGrad.addColorStop(1, '#1e1b4b');
+        } else if (state.domainId === 'ecommerce') {
+          bgGrad.addColorStop(0, '#1e293b');
+          bgGrad.addColorStop(1, '#0f172a');
+        } else if (state.domainId === 'brand') {
+          bgGrad.addColorStop(0, '#111827');
+          bgGrad.addColorStop(1, '#1f2937');
+        } else {
+          bgGrad.addColorStop(0, '#0f172a');
+          bgGrad.addColorStop(0.5, '#1e293b');
+          bgGrad.addColorStop(1, '#0c4a6e');
+        }
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(-40, -40, W + 80, H + 80);
+
+        // Subtle studio grid lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 1;
+        const step = Math.round(W / 12);
+        for (let gx = 0; gx < W; gx += step) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += step) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Layer 2: Effects / Rim Light Layer
+      if (state.layers.fx.visible) {
+        ctx.save();
+        ctx.translate(state.layers.fx.x, state.layers.fx.y);
+        const cx = W * 0.34;
+        const cy = H * 0.5;
+        const rad = ctx.createRadialGradient(cx, cy, 10, cx, cy, W * 0.45);
+        rad.addColorStop(0, hexToRgba(brandColor, 0.42));
+        rad.addColorStop(0.6, hexToRgba(brandColor, 0.12));
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Dynamic diagonal energy streaks
+        ctx.strokeStyle = hexToRgba(brandColor, 0.25);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.05, H * 0.85);
+        ctx.lineTo(W * 0.45, H * 0.15);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Layer 3: Main Subject Layer (Generated Image or Procedural Studio Visual)
+      if (state.layers.subject.visible) {
+        ctx.save();
+        ctx.translate(state.layers.subject.x, state.layers.subject.y);
+        if (state.generatedImg) {
+          const img = state.generatedImg;
+          const scale = Math.min(W / img.width, H / img.height);
+          const iw = img.width * scale;
+          const ih = img.height * scale;
+          ctx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
+        } else {
+          drawProceduralSubject(ctx, W, H, domain, brandColor);
+        }
+        ctx.restore();
+      }
+
+      // Layer 4: Editable Vector Text Layer
+      if (state.layers.text.visible && state.withText) {
+        ctx.save();
+        ctx.translate(state.layers.text.x, state.layers.text.y);
+        drawTypographyLayer(ctx, W, H, brandColor);
+        ctx.restore();
+      }
+
+      // Mask Overlay Visualization (Hidden on Export)
+      if (!options.hideGuides && state.hasMaskStrokes) {
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        // Tint white mask strokes red on screen for clarity
+        const temp = document.createElement('canvas');
+        temp.width = W; temp.height = H;
+        const tctx = temp.getContext('2d');
+        tctx.drawImage(maskCanvas, 0, 0);
+        tctx.globalCompositeOperation = 'source-in';
+        tctx.fillStyle = '#ef4444';
+        tctx.fillRect(0, 0, W, H);
+        ctx.drawImage(temp, 0, 0);
+        ctx.restore();
+      }
+
+      // YouTube Safe Zone Guides (Hidden on Export)
+      if (!options.hideGuides && state.ytSafe && state.aspectRatio === '16:9') {
+        drawYouTubeSafeGuides(ctx, W, H);
+      }
+
+      // Selected Layer Bounding Hint (Hidden on Export)
+      if (!options.hideGuides && state.tool === 'move') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.5)';
+        ctx.lineWidth = 1;
+        roundRect(ctx, 14, 14, 188, 28, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#facc15';
+        ctx.font = '700 12px "Noto Sans TC", sans-serif';
+        ctx.fillText(`目前拖曳：${state.layers[state.selectedLayer].name}`, 24, 32);
+        ctx.restore();
+      }
+    }
+
+    function drawProceduralSubject(ctx, W, H, domain, brandColor) {
+      const isCentered = !state.withText || state.aspectRatio === '1:1' || state.aspectRatio === '9:16';
+      const cx = isCentered ? W * 0.5 : W * 0.31;
+      const cy = isCentered && state.withText ? H * 0.40 : H * 0.52;
+      const size = Math.min(W, H) * 0.34;
+
+      // Drop shadow under subject
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + size * 0.78, size * 0.65, size * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Stylized 3D Subject Card / Badge
+      const cardGrad = ctx.createLinearGradient(cx - size, cy - size, cx + size, cy + size);
+      cardGrad.addColorStop(0, '#334155');
+      cardGrad.addColorStop(1, '#0f172a');
+
+      ctx.fillStyle = cardGrad;
+      ctx.strokeStyle = brandColor;
+      ctx.lineWidth = 4;
+      roundRect(ctx, cx - size * 0.72, cy - size * 0.72, size * 1.44, size * 1.44, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner Halo
+      ctx.fillStyle = hexToRgba(brandColor, 0.16);
+      ctx.beginPath();
+      ctx.arc(cx, cy - size * 0.08, size * 0.44, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Domain Hero Icon
+      ctx.font = `${Math.round(size * 0.68)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(domain.icon, cx, cy - size * 0.06);
+
+      // Subject Tag Pill
+      ctx.fillStyle = brandColor;
+      roundRect(ctx, cx - size * 0.55, cy + size * 0.42, size * 1.1, 30, 15);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 13px "Noto Sans TC", sans-serif';
+      ctx.fillText(`${domain.name}・主體層`, cx, cy + size * 0.42 + 15);
+    }
+
+    function drawTypographyLayer(ctx, W, H, brandColor) {
+      const headline = (document.getElementById('headlineInput').value || '').trim();
+      const subhead = (document.getElementById('subheadInput').value || '').trim();
+      if (!headline && !subhead) return;
+
+      const isLandscape = W > H;
+      const tx = isLandscape ? W * 0.52 : W * 0.5;
+      const ty = isLandscape ? H * 0.38 : H * 0.74;
+      ctx.textAlign = isLandscape ? 'left' : 'center';
+
+      // Subhead Pill Badge
+      if (subhead) {
+        ctx.font = '800 18px "Noto Sans TC", sans-serif';
+        const metrics = ctx.measureText(subhead);
+        const bw = metrics.width + 28;
+        const bx = isLandscape ? tx : tx - bw / 2;
+        ctx.fillStyle = brandColor;
+        roundRect(ctx, bx, ty - 48, bw, 32, 8);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(subhead, isLandscape ? bx + 14 : tx, ty - 32);
+      }
+
+      // Main Bold Headline with High-Contrast Stroke
+      if (headline) {
+        const fontSize = isLandscape ? Math.round(W * 0.064) : Math.round(W * 0.085);
+        ctx.font = `900 ${fontSize}px "Noto Sans TC", sans-serif`;
+        ctx.textBaseline = 'top';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(8, Math.round(fontSize * 0.16));
+        ctx.strokeStyle = '#090d16';
+        ctx.strokeText(headline, tx, ty);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(headline, tx, ty);
+      }
+    }
+
+    function drawYouTubeSafeGuides(ctx, W, H) {
+      ctx.save();
+      // Outer 5% safe margin
+      const mX = W * 0.04;
+      const mY = H * 0.05;
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.setLineDash([8, 6]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(mX, mY, W - mX * 2, H - mY * 2);
+
+      // Center 4:3 Mobile Feed Crop Zone
+      const cropW = H * (4 / 3);
+      const cropX = (W - cropW) / 2;
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+      ctx.strokeRect(cropX, 0, cropW, H);
+      ctx.setLineDash([]);
+
+      // Bottom-Right Timestamp Danger Box ("12:34")
+      const dangerW = 136;
+      const dangerH = 44;
+      const dx = W - dangerW - 14;
+      const dy = H - dangerH - 14;
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.25)';
+      ctx.strokeStyle = '#f87171';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, dx, dy, dangerW, dangerH, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fecaca';
+      ctx.font = '800 11px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🚫 12:34 時長遮擋禁區', dx + dangerW / 2, dy + 26);
+      ctx.restore();
+    }
+
+    // ==========================================
+    // 7. Build Gemini Nano Banana 3 API Payload
+    // ==========================================
+    function buildApiPayload(isMaskEdit = false) {
+      const domain = DOMAINS.find(d => d.id === state.domainId);
+      const userPrompt = document.getElementById('promptInput').value.trim();
+      const maskPrompt = document.getElementById('maskEditPrompt').value.trim();
+      const headline = document.getElementById('headlineInput').value.trim();
+      const subhead = document.getElementById('subheadInput').value.trim();
+      const brandHex = document.getElementById('brandHexPicker').value.toUpperCase();
+
+      const useLayers = document.getElementById('featLayers').checked;
+      const useTransparent = document.getElementById('featTransparent').checked;
+      const useBrandColor = document.getElementById('featBrandColor').checked;
+      const useSearch = document.getElementById('featSearch').checked;
+      const use4K = document.getElementById('feat4K').checked;
+
+      let instructionLines = [
+        `[Domain: ${domain.name}]`,
+        isMaskEdit
+          ? `Edit ONLY the white masked region of the input image according to: "${maskPrompt || userPrompt}". Keep all black masked regions completely unchanged.`
+          : `Create a high-impact visual for ${domain.name}: ${userPrompt}.`
+      ];
+
+      if (state.withText && (headline || subhead)) {
+        instructionLines.push(`Include clean, high-contrast typography: Main headline "${headline}"${subhead ? `, subtitle "${subhead}"` : ''}.`);
+      } else {
+        instructionLines.push(`Strictly NO text, NO letters, NO watermarks anywhere in the image.`);
+      }
+
+      if (domain.ytSafe && state.aspectRatio === '16:9') {
+        instructionLines.push(`YouTube Thumbnail Composition: Leave bottom-right corner clear for video duration badge and keep focal point inside center 4:3 safe area.`);
+      }
+
+      if (useLayers) {
+        instructionLines.push(`Structure composition with clear separation between background, ambient lighting effects, foreground subject, and typography.`);
+      }
+      if (useTransparent) {
+        instructionLines.push(`Render isolated subject with clean edges on a true transparent RGBA alpha background.`);
+      }
+      if (useBrandColor) {
+        instructionLines.push(`Enforce brand accent color ${brandHex} across key highlights and graphic accents.`);
+      }
+
+      const parts = [{ text: instructionLines.join('\n') }];
+
+      // Attach base canvas & binary mask if doing mask edit
+      if (isMaskEdit && state.hasMaskStrokes) {
+        const tempExport = document.createElement('canvas');
+        tempExport.width = canvas.width;
+        tempExport.height = canvas.height;
+        renderCanvas({ hideGuides: true });
+        tempExport.getContext('2d').drawImage(canvas, 0, 0);
+        renderCanvas({ hideGuides: false });
+
+        parts.push({
+          inlineData: {
+            mimeType: 'image/png',
+            data: tempExport.toDataURL('image/png').split(',')[1]
           }
-        };
-        const res = await fetch(url, {
+        });
+        parts.push({
+          inlineData: {
+            mimeType: 'image/png',
+            data: maskCanvas.toDataURL('image/png').split(',')[1]
+          }
+        });
+      }
+
+      // Attach uploaded reference images
+      state.refs.forEach((ref, idx) => {
+        if (ref && ref.dataUrl) {
+          parts.push({ text: `Reference Image #${idx + 1} (${ref.role}):` });
+          parts.push({
+            inlineData: {
+              mimeType: ref.mimeType,
+              data: ref.dataUrl.split(',')[1]
+            }
+          });
+        }
+      });
+
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE'],
+          imageConfig: {
+            aspectRatio: state.aspectRatio,
+            imageSize: use4K ? '4K' : '1K'
+          }
+        }
+      };
+
+      if (useSearch) {
+        payload.tools = [{ googleSearch: {} }];
+      }
+
+      return payload;
+    }
+
+    // ==========================================
+    // 8. Generate & Mask Edit Execution
+    // ==========================================
+    async function generateArtwork(isMaskEdit = false) {
+      const btn = document.getElementById('generateBtn');
+      const apiKey = (localStorage.getItem('bananalayer_gemini_api_key') || '').trim();
+      const model = localStorage.getItem('bananalayer_gemini_model') || 'gemini-3.1-flash-image-preview';
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> 正在運算 Nano Banana 3 圖層...';
+      setStatus('⏳ 正在組裝參數並生成作品...');
+
+      const payload = buildApiPayload(isMaskEdit);
+
+      try {
+        if (!apiKey) {
+          // Instant Interactive Demo Synthesis when no API key is configured
+          await new Promise(r => setTimeout(r, 450));
+          state.generatedImg = null;
+          if (isMaskEdit) clearMask(false);
+          renderCanvas();
+          goStep(3);
+          setStatus('✅ 已完成本機圖層預覽更新！可在右側畫布直接拖曳主體與文字層（填入 API Key 可啟用雲端 AI 生圖）');
+          return;
+        }
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
+          body: JSON.stringify(payload)
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
 
-        const candParts = data.candidates?.[0]?.content?.parts || [];
-        const imgPart = candParts.find(p => p.inlineData || p.inline_data);
-        if (!imgPart) {
-          const textMsg = candParts.map(p => p.text).filter(Boolean).join(' ');
-          throw new Error(textMsg || '模型未回傳圖像，請確認所選模型支援圖像輸出（如 gemini-3.1-flash-image-preview 或 gemini-2.5-flash-image）');
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error?.message || `HTTP ${resp.status}`);
         }
-        const rawInline = imgPart.inlineData || imgPart.inline_data;
-        const mime = rawInline.mimeType || rawInline.mime_type || 'image/png';
-        resultDataUrl = `data:${mime};base64,${rawInline.data}`;
-      } else if (state.cfg.demoFallback) {
-        await new Promise(r => setTimeout(r, 750));
-        isDemo = true;
-        resultDataUrl = await createDemoPreviewImage(
-          prompt,
-          ratio || $('aspectRatio').value,
-          $('textMain').value.trim(),
-          inputImageDataUrl,
-          `模擬預覽｜${label}｜${ratio || $('aspectRatio').value}`
-        );
-      } else {
-        openApiModal();
-        toast('請先輸入 Gemini API Key，或開啟本地模擬預覽模式');
+
+        const candidateParts = data.candidates?.[0]?.content?.parts || [];
+        const imgPart = candidateParts.find(p => p.inlineData && p.inlineData.data);
+
+        if (imgPart) {
+          const img = new Image();
+          img.onload = () => {
+            state.generatedImg = img;
+            if (isMaskEdit) clearMask(false);
+            renderCanvas();
+            goStep(3);
+            setStatus(`🎉 已透過 ${model} 成功生成作品！可繼續拖曳文字層或塗抹局部微調`);
+          };
+          img.src = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+        } else {
+          const textPart = candidateParts.find(p => p.text);
+          setStatus(`⚠️ 模型未回傳影像：${textPart ? textPart.text.slice(0, 80) : '請調整描述後重試'}`);
+        }
+      } catch (err) {
+        console.error(err);
+        setStatus(`❌ API 呼叫失敗：${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '⚡ 立即生成 Nano Banana 3 作品';
+      }
+    }
+
+    function applyMaskEdit() {
+      if (!state.hasMaskStrokes) {
+        setStatus('⚠️ 請先在畫布上用紅色畫筆塗抹要修改的區域！');
         return;
       }
-
-      const ver = {
-        id: Date.now().toString(36),
-        dataUrl: resultDataUrl,
-        label: `v${state.versions.length + 1} ${label}`,
-        prompt,
-        ratio: ratio || $('aspectRatio').value,
-        time: new Date().toLocaleTimeString('zh-TW', { hour:'2-digit', minute:'2-digit' }),
-        isDemo
-      };
-      state.versions.push(ver);
-      state.activeVerIdx = state.versions.length - 1;
-      if (state.versions.length === 1) state.compareBaseIdx = 0;
-
-      // Save to gallery
-      state.gallery.unshift({
-        id: ver.id,
-        dataUrl: ver.dataUrl,
-        label: (state.selectedTheme ? state.selectedTheme.title : label),
-        prompt: ver.prompt,
-        time: new Date().toLocaleDateString('zh-TW') + ' ' + ver.time
-      });
-      saveGallery();
-
-      renderStage();
-      toast(isDemo ? '🧪 已生成本地模擬預覽（可測試對比與衍生流程）' : '🎉 圖像生成完成！');
-    } catch (err) {
-      toast('生成失敗：' + err.message);
-      alert('圖像生成遇到問題：\n' + err.message + '\n\n建議檢查 API Key 是否有效，或在「設定 API Key」中切換為 gemini-2.5-flash-image。');
-    } finally {
-      $('stageLoader').classList.remove('show');
-    }
-  }
-
-  $('generateBtn').addEventListener('click', () => {
-    const prompt = buildCompiledPrompt();
-    if (!$('mainPrompt').value.trim() && state.origin === 'text') {
-      toast('請先輸入畫面描述，或回步驟 1 挑選一個主題！');
-      $('mainPrompt').focus();
-      return;
-    }
-    let inputImg = null;
-    if (state.origin === 'image' && state.refImage) inputImg = state.refImage;
-    else if (state.origin === 'sketch') inputImg = canvas.toDataURL('image/png');
-    callNanoBananaImage({
-      prompt,
-      inputImageDataUrl: inputImg,
-      ratio: $('aspectRatio').value,
-      label: state.selectedTheme ? state.selectedTheme.title.slice(0, 8) : '初稿生成'
-    });
-  });
-
-  /* ================= STEP 3: STAGE, BEFORE/AFTER & REFINE ================= */
-  function renderStage() {
-    const box = $('stageContent');
-    const strip = $('versionStrip');
-
-    if (!state.versions.length) {
-      $('stageStatus').textContent = '尚未生成作品';
-      $('setCompareBaseBtn').style.display = 'none';
-      box.innerHTML = `<div class="empty-state"><div class="es-icon">🎨</div><strong>目前還沒有作品</strong><p>請先到步驟 2 輸入靈感並點擊「立即生成圖像」。</p><button type="button" class="btn btn-primary btn-sm" data-goto="2">前往步驟 2 開始創作</button></div>`;
-      strip.innerHTML = '';
-      return;
+      generateArtwork(true);
     }
 
-    const cur = state.versions[state.activeVerIdx];
-    const base = state.versions[state.compareBaseIdx] || state.versions[0];
-    $('stageStatus').textContent = `目前檢視：${cur.label}（${cur.time}）｜共 ${state.versions.length} 個版本`;
-    $('setCompareBaseBtn').style.display = state.versions.length > 1 ? 'inline-flex' : 'none';
-
-    if (state.viewMode === 'single' || state.versions.length < 2) {
-      box.innerHTML = `<img class="stage-img" src="${cur.dataUrl}" alt="${esc(cur.label)}">`;
-    } else if (state.viewMode === 'side') {
-      box.innerHTML = `
-        <div class="side-grid">
-          <div class="side-card"><img src="${base.dataUrl}" alt="Before"><span>Before｜${esc(base.label)}</span></div>
-          <div class="side-card"><img src="${cur.dataUrl}" alt="After"><span>After｜${esc(cur.label)}</span></div>
-        </div>`;
-    } else {
-      box.innerHTML = `
-        <div class="ba-wrap" id="baWrap">
-          <img src="${base.dataUrl}" alt="Before">
-          <img src="${cur.dataUrl}" alt="After" class="ba-after" id="baAfter">
-          <div class="ba-line" id="baLine"></div>
-          <div class="ba-handle" id="baHandle">↔</div>
-          <span class="ba-label left">Before (${esc(base.label.split(' ')[0])})</span>
-          <span class="ba-label right">After (${esc(cur.label.split(' ')[0])})</span>
-        </div>`;
-      initBASlider();
+    // ==========================================
+    // 9. Clean Exports (Full PNG, Alpha PNG, SVG)
+    // ==========================================
+    function exportFullPNG() {
+      renderCanvas({ hideGuides: true });
+      const dataUrl = canvas.toDataURL('image/png');
+      renderCanvas({ hideGuides: false });
+      downloadFile(dataUrl, `BananaLayer_${state.domainId}_full.png`);
+      setStatus('⬇️ 已匯出完整成品 PNG（已自動隱藏輔助線與安全框）');
     }
 
-    strip.innerHTML = state.versions.map((v, idx) => `
-      <div class="ver-item ${idx === state.activeVerIdx ? 'active' : ''}" data-vidx="${idx}">
-        <img src="${v.dataUrl}" alt="${esc(v.label)}">
-        <span>${idx === state.compareBaseIdx ? '📌 ' : ''}${esc(v.label)}</span>
-      </div>
-    `).join('');
-  }
-
-  function initBASlider() {
-    const wrap = $('baWrap'), after = $('baAfter'), line = $('baLine'), handle = $('baHandle');
-    if (!wrap) return;
-    let dragging = false;
-    const setPct = clientX => {
-      const r = wrap.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
-      after.style.clipPath = `inset(0 0 0 ${pct}%)`;
-      line.style.left = `${pct}%`;
-      handle.style.left = `${pct}%`;
-    };
-    wrap.addEventListener('mousedown', e => { dragging = true; setPct(e.clientX); });
-    window.addEventListener('mousemove', e => { if (dragging) setPct(e.clientX); });
-    window.addEventListener('mouseup', () => { dragging = false; });
-    wrap.addEventListener('touchstart', e => { dragging = true; setPct(e.touches[0].clientX); }, { passive: true });
-    wrap.addEventListener('touchmove', e => { if (dragging) setPct(e.touches[0].clientX); }, { passive: true });
-    wrap.addEventListener('touchend', () => { dragging = false; });
-  }
-
-  $('viewTabs').addEventListener('click', e => {
-    const b = e.target.closest('[data-view]');
-    if (!b) return;
-    if (b.dataset.view !== 'single' && state.versions.length < 2) {
-      toast('連續精修產生第 2 個版本後即可使用前後對比！');
-      return;
+    function exportAlphaPNG() {
+      const prevBg = state.layers.bg.visible;
+      state.layers.bg.visible = false;
+      renderCanvas({ hideGuides: true });
+      const dataUrl = canvas.toDataURL('image/png');
+      state.layers.bg.visible = prevBg;
+      renderCanvas({ hideGuides: false });
+      downloadFile(dataUrl, `BananaLayer_${state.domainId}_transparent.png`);
+      setStatus('✂️ 已匯出透明去背 RGBA PNG！');
     }
-    state.viewMode = b.dataset.view;
-    document.querySelectorAll('#viewTabs button').forEach(x => x.classList.toggle('active', x.dataset.view === state.viewMode));
-    renderStage();
-  });
 
-  $('versionStrip').addEventListener('click', e => {
-    const item = e.target.closest('[data-vidx]');
-    if (!item) return;
-    state.activeVerIdx = +item.dataset.vidx;
-    renderStage();
-  });
+    function exportEditableSVG() {
+      const W = canvas.width;
+      const H = canvas.height;
+      const headline = escapeXml(document.getElementById('headlineInput').value.trim());
+      const subhead = escapeXml(document.getElementById('subheadInput').value.trim());
+      const brandColor = document.getElementById('brandHexPicker').value.toUpperCase();
 
-  $('setCompareBaseBtn').addEventListener('click', () => {
-    state.compareBaseIdx = state.activeVerIdx;
-    renderStage();
-    toast('📌 已將此版本設為 Before 對比基準');
-  });
+      // Render raster background/subject without text layer
+      const prevTextVis = state.layers.text.visible;
+      state.layers.text.visible = false;
+      renderCanvas({ hideGuides: true });
+      const bgDataUrl = canvas.toDataURL('image/png');
+      state.layers.text.visible = prevTextVis;
+      renderCanvas({ hideGuides: false });
 
-  $('refineChips').addEventListener('click', e => {
-    const c = e.target.closest('[data-refchip]');
-    if (!c) return;
-    $('refineInput').value = REFINE_CHIPS[+c.dataset.refchip].text;
-    $('refineInput').focus();
-  });
+      const isLandscape = W > H;
+      const tx = (isLandscape ? W * 0.52 : W * 0.5) + state.layers.text.x;
+      const ty = (isLandscape ? H * 0.38 : H * 0.74) + state.layers.text.y;
+      const anchor = isLandscape ? 'start' : 'middle';
+      const fontSize = isLandscape ? Math.round(W * 0.064) : Math.round(W * 0.085);
 
-  $('refineBtn').addEventListener('click', () => {
-    if (!state.versions.length) { toast('請先在步驟 2 生成一張初稿！'); return; }
-    const req = $('refineInput').value.trim();
-    if (!req) { toast('請輸入修改指令或點選上方快選晶片！'); return; }
-    const cur = state.versions[state.activeVerIdx];
-    const editPrompt = `Edit the provided image according to this instruction while preserving all unmentioned details and identity consistently:\n${req}\n\nMaintain high visual quality, full-bleed framing without borders.`;
-    callNanoBananaImage({
-      prompt: editPrompt,
-      inputImageDataUrl: cur.dataUrl,
-      ratio: cur.ratio,
-      label: '精修'
-    }).then(() => {
-      $('refineInput').value = '';
-      if (state.versions.length >= 2) {
-        state.viewMode = 'slider';
-        document.querySelectorAll('#viewTabs button').forEach(x => x.classList.toggle('active', x.dataset.view === 'slider'));
-        renderStage();
+      const textSvg = state.withText ? `
+        <g id="Editable-Typography-Layer">
+          ${subhead ? `<text x="${tx}" y="${ty - 24}" fill="${brandColor}" font-family="Noto Sans TC, sans-serif" font-weight="800" font-size="20" text-anchor="${anchor}">${subhead}</text>` : ''}
+          ${headline ? `<text x="${tx}" y="${ty + fontSize * 0.85}" fill="#FFFFFF" stroke="#090D16" stroke-width="6" paint-order="stroke" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="${fontSize}" text-anchor="${anchor}">${headline}</text>` : ''}
+        </g>` : '';
+
+      const svgStr = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <image href="${bgDataUrl}" x="0" y="0" width="${W}" height="${H}" />
+  ${textSvg}
+</svg>`;
+
+      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      downloadFile(url, `BananaLayer_${state.domainId}_editable.svg`);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      setStatus('📐 已匯出可編輯文字的向量 SVG 檔案！');
+    }
+
+    function downloadFile(href, filename) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // ==========================================
+    // 10. Modals & API Key LocalStorage Management
+    // ==========================================
+    function openModal(id) {
+      if (id === 'payloadModal') {
+        const previewPayload = buildApiPayload(state.hasMaskStrokes);
+        // Truncate long base64 strings for readable inspection
+        const sanitized = JSON.parse(JSON.stringify(previewPayload));
+        sanitized.contents[0].parts.forEach(p => {
+          if (p.inlineData && p.inlineData.data) {
+            p.inlineData.data = `<BASE64_IMAGE_DATA_${p.inlineData.data.length}_CHARS>`;
+          }
+        });
+        document.getElementById('payloadPreview').textContent = JSON.stringify(sanitized, null, 2);
+      }
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      const model = document.getElementById('modelSelect').value;
+      if (key) {
+        localStorage.setItem('bananalayer_gemini_api_key', key);
+      } else {
+        localStorage.removeItem('bananalayer_gemini_api_key');
+      }
+      localStorage.setItem('bananalayer_gemini_model', model);
+      loadApiKeyUI();
+      closeModal('apiModal');
+      setStatus(key ? `🔑 已在本機儲存 Gemini API Key（模型：${model}）` : 'ℹ️ 已清除 API Key，切換回本機即時預覽模式');
+    }
+
+    function clearApiKey() {
+      document.getElementById('apiKeyInput').value = '';
+      localStorage.removeItem('bananalayer_gemini_api_key');
+      loadApiKeyUI();
+    }
+
+    function loadApiKeyUI() {
+      const key = localStorage.getItem('bananalayer_gemini_api_key') || '';
+      const model = localStorage.getItem('bananalayer_gemini_model') || 'gemini-3.1-flash-image-preview';
+      document.getElementById('apiKeyInput').value = key;
+      document.getElementById('modelSelect').value = model;
+
+      const dot = document.getElementById('apiDot');
+      const btnText = document.getElementById('apiBtnText');
+      const modeBadge = document.getElementById('modeBadge');
+
+      if (key) {
+        dot.classList.add('connected');
+        btnText.textContent = 'API 已連線';
+        modeBadge.textContent = `模式：雲端 Nano Banana 3 (${model})`;
+      } else {
+        dot.classList.remove('connected');
+        btnText.textContent = '🔑 設定 API Key';
+        modeBadge.textContent = '模式：本機即時合成預覽（填入 API Key 可啟用雲端生圖）';
+      }
+    }
+
+    // ==========================================
+    // 11. Helper Utilities
+    // ==========================================
+    function setStatus(msg) {
+      document.getElementById('statusText').textContent = msg;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function escapeXml(str) {
+      return str.replace(/[<>&'"]/g, c => ({
+        '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+      }[c]));
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980) {
+        document.getElementById('mobileBackBtn').style.display = 'none';
       }
     });
-  });
 
-  $('sendStageToSketch').addEventListener('click', () => {
-    if (!state.versions.length) { toast('目前沒有可編輯的作品'); return; }
-    const cur = state.versions[state.activeVerIdx];
-    drawBgOnCanvas(cur.dataUrl);
-    setOrigin('sketch');
-    selectSketchMode('redcircle');
-    gotoStep(2);
-    toast('🖍️ 已載入目前作品！請用紅筆圈出局部並在下方說明想改什麼');
-  });
-
-  /* ================= STEP 4: DERIVATIVES & EXPORT ================= */
-  function renderStep4() {
-    const cur = state.versions[state.activeVerIdx];
-    if (cur) {
-      $('step4Thumb').src = cur.dataUrl;
-      $('step4Thumb').style.display = 'block';
-      $('step4Title').textContent = `目前基準作品：${cur.label}`;
-      $('step4Sub').textContent = `生成時間：${cur.time}｜點擊下方卡片即可鎖定此圖視覺一鍵衍生套圖`;
-    } else {
-      $('step4Thumb').style.display = 'none';
-      $('step4Title').textContent = '尚未選擇基準作品';
-      $('step4Sub').textContent = '先至步驟 2 生成作品（或從畫廊載入）後，即可下載高清 PNG 與一鍵衍生。';
-    }
-
-    $('derivGrid').innerHTML = DERIVATIVES.map(d => `
-      <div class="deriv-card">
-        <div>
-          <h3>${d.icon} ${esc(d.title)}</h3>
-          <p style="margin-top:4px">${esc(d.desc)}</p>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1" data-deriv="${d.id}">🚀 一鍵生成</button>
-          <button type="button" class="btn btn-outline btn-sm" data-deriv-copy="${d.id}">📋 複製指令</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  $('derivGrid').addEventListener('click', e => {
-    const runBtn = e.target.closest('[data-deriv]');
-    const cpBtn = e.target.closest('[data-deriv-copy]');
-    const id = runBtn ? runBtn.dataset.deriv : (cpBtn ? cpBtn.dataset.derivCopy : null);
-    if (!id) return;
-    const d = DERIVATIVES.find(x => x.id === id);
-    if (!d) return;
-
-    if (cpBtn) {
-      copyText(d.prompt, `📋 已複製「${d.title}」衍生指令`);
-      return;
-    }
-    const cur = state.versions[state.activeVerIdx];
-    if (!cur) { toast('請先完成初稿生成，或從右上角作品畫廊載入一張作品！'); return; }
-    callNanoBananaImage({
-      prompt: d.prompt,
-      inputImageDataUrl: cur.dataUrl,
-      ratio: d.ratio,
-      label: d.title.slice(0, 6)
-    });
-  });
-
-  function copyText(txt, okMsg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => toast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
-    } else fallbackCopy(txt, okMsg);
-  }
-  function fallbackCopy(txt, okMsg) {
-    const ta = document.createElement('textarea');
-    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('複製失敗，請手動選取'); }
-    ta.remove();
-  }
-
-  $('copyPromptBtn').addEventListener('click', () => copyText(buildCompiledPrompt(), '📋 已複製 Nano Banana 完整指令！'));
-  $('copyFinalPromptBtn').addEventListener('click', () => {
-    const cur = state.versions[state.activeVerIdx];
-    copyText(cur ? cur.prompt : buildCompiledPrompt(), '📋 已複製完整指令！');
-  });
-
-  $('downloadPngBtn').addEventListener('click', () => {
-    const cur = state.versions[state.activeVerIdx];
-    if (!cur) { toast('尚無作品可下載'); return; }
-    const a = document.createElement('a');
-    a.href = cur.dataUrl;
-    a.download = `nano-banana-${cur.id}.png`;
-    a.click();
-    toast('⬇️ 已開始下載 PNG 圖片');
-  });
-
-  $('exportJsonBtn').addEventListener('click', () => {
-    const payload = {
-      app: 'Nano Banana AI Studio v3.0',
-      exportedAt: new Date().toISOString(),
-      theme: state.selectedTheme?.title || '自由創作',
-      compiledPrompt: buildCompiledPrompt(),
-      versions: state.versions.map(v => ({ label: v.label, time: v.time, ratio: v.ratio, prompt: v.prompt }))
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'nano-banana-project.json'; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('💾 已匯出專案紀錄 JSON');
-  });
-
-  /* ================= MODAL & GALLERY DRAWER ================= */
-  function openApiModal() {
-    $('apiKeyInput').value = state.cfg.apiKey;
-    $('imgModelSelect').value = state.cfg.imgModel;
-    $('customImgModel').value = state.cfg.customImgModel;
-    $('customImgModelWrap').style.display = state.cfg.imgModel === 'custom' ? 'block' : 'none';
-    $('textModelSelect').value = state.cfg.textModel;
-    $('demoFallbackToggle').checked = state.cfg.demoFallback;
-    $('apiModal').classList.add('open');
-  }
-  function closeApiModal() { $('apiModal').classList.remove('open'); }
-
-  $('apiBtn').addEventListener('click', openApiModal);
-  $('closeApiModal').addEventListener('click', closeApiModal);
-  $('apiModal').addEventListener('click', e => { if (e.target === $('apiModal')) closeApiModal(); });
-  $('imgModelSelect').addEventListener('change', e => {
-    $('customImgModelWrap').style.display = e.target.value === 'custom' ? 'block' : 'none';
-  });
-  $('saveApiBtn').addEventListener('click', () => {
-    state.cfg.apiKey = $('apiKeyInput').value.trim();
-    state.cfg.imgModel = $('imgModelSelect').value;
-    state.cfg.customImgModel = $('customImgModel').value.trim();
-    state.cfg.textModel = $('textModelSelect').value;
-    state.cfg.demoFallback = $('demoFallbackToggle').checked;
-    saveCfg();
-    closeApiModal();
-    toast(state.cfg.apiKey ? '✅ API 設定已儲存，現在可直接生成真實圖像！' : '已儲存設定');
-  });
-  $('clearApiKeyBtn').addEventListener('click', () => {
-    $('apiKeyInput').value = '';
-    state.cfg.apiKey = '';
-    saveCfg();
-    toast('已清除本機儲存的 API Key');
-  });
-
-  function openGallery() { $('galleryDrawer').classList.add('open'); $('drawerBackdrop').classList.add('open'); }
-  function closeGallery() { $('galleryDrawer').classList.remove('open'); $('drawerBackdrop').classList.remove('open'); }
-  $('galleryBtn').addEventListener('click', openGallery);
-  $('closeGalleryBtn').addEventListener('click', closeGallery);
-  $('drawerBackdrop').addEventListener('click', closeGallery);
-  $('clearGalleryBtn').addEventListener('click', () => {
-    if (!state.gallery.length) return;
-    if (confirm('確定清空本機作品畫廊嗎？')) {
-      state.gallery = [];
-      saveGallery();
-      toast('已清空作品畫廊');
-    }
-  });
-
-  function renderGallery() {
-    $('galCount').textContent = state.gallery.length;
-    if (!state.gallery.length) {
-      $('galleryGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">🖼️</div><strong>畫廊目前是空的</strong><p>生成的作品會自動保存在這裡。</p></div>`;
-      return;
-    }
-    $('galleryGrid').innerHTML = state.gallery.map((g, idx) => `
-      <div class="gal-item">
-        <img src="${g.dataUrl}" alt="${esc(g.label)}" data-galload="${idx}">
-        <div class="gal-meta">
-          <strong>${esc(g.label)}</strong>
-          <small style="color:var(--muted)">${esc(g.time)}</small>
-          <div class="gal-acts">
-            <button type="button" data-galload="${idx}">載入精修</button>
-            <button type="button" data-galdel="${idx}">刪除</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  $('galleryGrid').addEventListener('click', e => {
-    const loadBtn = e.target.closest('[data-galload]');
-    const delBtn = e.target.closest('[data-galdel]');
-    if (loadBtn) {
-      const g = state.gallery[+loadBtn.dataset.galload];
-      if (!g) return;
-      state.versions.push({ id: g.id, dataUrl: g.dataUrl, label: `畫廊・${g.label}`, prompt: g.prompt, ratio: '1:1', time: g.time });
-      state.activeVerIdx = state.versions.length - 1;
-      closeGallery();
-      gotoStep(3);
-      toast('🖼️ 已載入作品，可繼續對話精修或衍生套圖');
-    } else if (delBtn) {
-      state.gallery.splice(+delBtn.dataset.galdel, 1);
-      saveGallery();
-    }
-  });
-
-  $('themeBtn').addEventListener('click', () => {
-    applyTheme(state.cfg.theme === 'dark' ? 'light' : 'dark');
-    saveCfg();
-  });
-
-  /* ================= INIT ================= */
-  initStep2Options();
-  renderStep1Chips();
-  renderThemes();
-  loadCfg();
-  updateCompiledPrompt();
-})();
-</script>
+    init();
+  </script>
 </body>
 </html>
